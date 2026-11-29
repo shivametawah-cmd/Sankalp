@@ -21,10 +21,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard — Sankalp Computer Classes</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <!-- Same index files the student dashboard uses (lists of all notes / MCQ chapters) -->
 <script src="chapters-index.js"></script>
@@ -272,17 +273,17 @@
 </script>
 <style>
   :root{
-    --ink:#132038; --ink-soft:#2b3a58; --paper:#f6f4ee; --paper-alt:#eeebe2;
-    --card:#ffffff; --gold:#d99a1f; --gold-dark:#b87f14; --teal:#0f6f6c; --teal-dark:#0b524f;
-    --line:#e1ddd0; --radius:14px; --shadow:0 10px 30px -18px rgba(19,32,56,0.35);
-    --danger:#b3432f; --ok:#1c7c4d;
+    --ink:#14213d; --ink-soft:#56627b; --paper:#f1f4f8; --paper-alt:#e8edf3;
+    --card:#ffffff; --gold:#e2a420; --gold-dark:#b9820f; --teal:#0d7a78; --teal-dark:#095a58;
+    --line:#dde3ec; --radius:12px; --shadow:0 1px 2px rgba(20,33,61,.05), 0 8px 24px -18px rgba(20,33,61,.3);
+    --danger:#c0412b; --ok:#17844f;
   }
   *{box-sizing:border-box;}
   body{
     margin:0; background:var(--paper); color:var(--ink);
     font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.55;
   }
-  h1,h2,h3{font-family:"Space Grotesk", system-ui, sans-serif; margin:0;}
+  h1,h2,h3{font-family:"Bricolage Grotesque", system-ui, sans-serif; margin:0;}
   .wrap{max-width:1180px; margin:0 auto; padding:0 22px;}
   button{font-family:inherit; cursor:pointer;}
 
@@ -317,7 +318,7 @@
   header.topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
   .topbar-brand{display:flex; align-items:center; gap:12px;}
   .topbar-brand img{width:38px; height:38px; border-radius:9px; background:#fff;}
-  .topbar-brand strong{font-family:"Space Grotesk"; font-size:1.05rem;}
+  .topbar-brand strong{font-family:"Bricolage Grotesque"; font-size:1.05rem;}
   .topbar-brand span{display:block; font-size:.78rem; color:#c9cdd8;}
   .topbar-actions{display:flex; gap:10px;}
   .btn{
@@ -344,7 +345,7 @@
     padding:20px; box-shadow:var(--shadow);
   }
   .summary-card .label{font-size:.8rem; color:var(--ink-soft); font-weight:600;}
-  .summary-card .value{font-family:"Space Grotesk"; font-size:1.7rem; margin-top:6px;}
+  .summary-card .value{font-family:"Bricolage Grotesque"; font-size:1.7rem; margin-top:6px;}
   .summary-card.ok .value{color:var(--ok);}
   .summary-card.danger .value{color:var(--danger);}
 
@@ -426,7 +427,7 @@
     padding:14px; font-size:.85rem; margin-top:14px; display:none;
   }
   .created-box.show{display:block;}
-  .created-box b{font-family:"Space Grotesk"; display:block; font-size:1rem; margin-bottom:8px;}
+  .created-box b{font-family:"Bricolage Grotesque"; display:block; font-size:1rem; margin-bottom:8px;}
   .cred-row{display:flex; justify-content:space-between; margin-bottom:4px;}
   .cred-row span:first-child{color:var(--ink-soft);}
   .cred-row span:last-child{font-weight:700; font-family:monospace; font-size:.95rem;}
@@ -438,7 +439,7 @@
   .ba-controls select{padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:.9rem; min-width:150px; background:#fff;}
   .ba-hint{font-size:.82rem; color:var(--ink-soft); margin:8px 0 18px;}
   .ba-cols{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:22px;}
-  .ba-col h4{font-family:"Space Grotesk"; font-size:.98rem; margin:0 0 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+  .ba-col h4{font-family:"Bricolage Grotesque"; font-size:.98rem; margin:0 0 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
   .ba-mini{background:none; border:1px solid var(--line); color:var(--ink-soft); padding:3px 10px; border-radius:6px; font-size:.75rem; font-weight:600; margin-left:4px;}
   .ba-mini:hover{border-color:var(--ink); color:var(--ink);}
   .ba-item{display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; margin-bottom:8px; cursor:pointer; background:#fff;}
@@ -483,7 +484,7 @@
   .xp-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0;}
   .xp-stat{background:var(--paper-alt); border-radius:10px; padding:12px 14px;}
   .xp-stat span{display:block; font-size:.72rem; color:var(--ink-soft); font-weight:700; text-transform:uppercase; letter-spacing:.04em;}
-  .xp-stat b{font-family:"Space Grotesk"; font-size:1.2rem;}
+  .xp-stat b{font-family:"Bricolage Grotesque"; font-size:1.2rem;}
   .xp-row{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.9rem;}
   .xp-row:last-child{border-bottom:none;}
   .xp-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center; max-width:440px;}
@@ -502,6 +503,110 @@
   .xp-two{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
   .xp-btn-red{background:var(--danger) !important;}
   .xp-btn-grey{background:var(--ink-soft) !important;}
+
+  /* ================= v3 visual overhaul ================= */
+  h1,h2,h3,h4{font-family:"Bricolage Grotesque", system-ui, sans-serif; letter-spacing:-.01em;}
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .ic{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .count{display:inline-block; background:var(--gold); color:#241a02; border-radius:999px; font-size:.72rem; font-weight:800; padding:1px 8px; min-width:20px; text-align:center; line-height:1.5;}
+  .count:empty{display:none;}
+
+  /* top bar: brand + main actions on top, tabs underneath */
+  header.topbar{background:var(--ink); padding:0; position:sticky; top:0; z-index:30; box-shadow:0 1px 0 rgba(255,255,255,.07);}
+  header.topbar .wrap.bar-top{padding-top:12px; padding-bottom:10px; flex-wrap:nowrap;}
+  header.topbar .wrap.tabs{flex-wrap:nowrap; justify-content:flex-start; gap:2px; overflow-x:auto; scrollbar-width:none; padding-top:0; padding-bottom:0;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .topbar-brand{min-width:0;}
+  .topbar-brand strong{font-size:1.02rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .topbar-brand span{white-space:nowrap;}
+  .bar-actions{display:flex; align-items:center; gap:8px; flex:none;}
+  .btn{padding:9px 14px; border-radius:10px;}
+  .btn-gold{color:#241a02;}
+  .btn-quiet{background:rgba(255,255,255,.09); color:#fff; border:1px solid transparent;}
+  .btn-quiet:hover{background:rgba(255,255,255,.16);}
+  .btn-ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--teal);}
+  .tabs button{background:none; border:0; color:#b6c0d4; font-weight:600; font-size:.92rem; padding:12px 16px 11px; display:inline-flex; align-items:center; gap:8px; border-bottom:3px solid transparent; white-space:nowrap; border-radius:0;}
+  .tabs button:hover{color:#fff;}
+  .tabs button.on{color:#fff; border-bottom-color:var(--gold);}
+  .menu{position:relative;}
+  .avatar{width:26px; height:26px; border-radius:50%; background:var(--gold); color:#241a02; display:grid; place-items:center; font-weight:800; font-size:.8rem;}
+  .menu-pop{display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:230px; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:0 18px 40px -16px rgba(20,33,61,.5); padding:6px; z-index:50;}
+  .menu-pop.open{display:block;}
+  .menu-head{padding:10px 12px 8px; border-bottom:1px solid var(--line); margin-bottom:4px;}
+  .menu-head b{display:block; font-family:"Bricolage Grotesque", system-ui, sans-serif;}
+  .menu-head span{font-size:.78rem; color:var(--ink-soft);}
+  .menu-pop button{display:flex; width:100%; text-align:left; background:none; border:0; padding:9px 12px; border-radius:8px; font-size:.9rem; font-weight:600; color:var(--ink);}
+  .menu-pop button:hover{background:var(--paper);}
+  .menu-pop button.danger{color:var(--danger);}
+
+  /* page */
+  main{padding:26px 0 70px;}
+  .view{display:none;} .view.on{display:block;}
+  .page-head{margin-bottom:18px;}
+  .page-head h2{font-size:1.7rem; line-height:1.15;}
+  .page-head p{margin:4px 0 0; color:var(--ink-soft); font-size:.93rem;}
+  .attn{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:22px;}
+  .attn button{text-align:left; background:#fff; border:1px solid #ecc668; background:#fffaf0; border-radius:var(--radius); padding:14px 16px; display:flex; align-items:center; gap:14px; color:var(--ink);}
+  .attn button:hover{border-color:var(--gold-dark);}
+  .attn .n{font-family:"Bricolage Grotesque", system-ui, sans-serif; font-size:2rem; font-weight:700; min-width:40px; line-height:1; color:var(--gold-dark);}
+  .attn .t{font-weight:700; font-size:.92rem; line-height:1.3;}
+  .attn .t small{display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem;}
+  .attn-clear{background:#fff; border:1px dashed var(--line); color:var(--ink-soft); border-radius:var(--radius); padding:14px 16px; font-size:.92rem; grid-column:1/-1;}
+  .summary-grid{gap:12px; margin-bottom:22px;}
+  .summary-grid-6{grid-template-columns:repeat(3,1fr);}
+  .summary-card{box-shadow:none; padding:16px 18px;}
+  .summary-card .label{font-size:.82rem; font-weight:600;}
+  .summary-card .value{font-size:1.55rem; font-weight:700; margin-top:4px; line-height:1.2;}
+  .chart-grid{gap:12px; margin-bottom:10px;}
+  .chart-card{box-shadow:none;}
+  .chart-card h3{font-size:1rem;}
+  .panel{box-shadow:none; margin-bottom:22px;}
+  .panel-head{padding:16px 18px;}
+  .panel-head h3{font-size:1.1rem;}
+  .panel-head select, .panel-head input[type="text"]{padding:9px 12px; border:1px solid var(--line); border-radius:9px; font-size:.88rem; background:#fff; font-family:inherit;}
+  thead th{background:#f7f9fc; font-size:.78rem; border-bottom:1px solid var(--line);}
+  tbody td{padding:12px 14px;}
+  tbody tr:hover{background:#f7f9fc;}
+  .who b{display:block; font-weight:700;}
+  .who span, .sub{font-size:.78rem; color:var(--ink-soft); display:block;}
+  .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle;}
+  .dot.ok{background:var(--ok);} .dot.bad{background:var(--danger);}
+  .row-btn{padding:5px 11px; border-radius:8px; background:#fff;}
+  .seg{display:inline-flex; background:#e1e7f0; border-radius:10px; padding:3px; margin-bottom:14px;}
+  .seg button{border:0; background:none; padding:7px 16px; border-radius:8px; font-weight:700; font-size:.86rem; color:var(--ink-soft);}
+  .seg button.on{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(20,33,61,.18);}
+  .group{margin-bottom:26px;}
+  .group h3{font-size:1rem; margin:0 0 10px;}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px;}
+  .tile{display:flex; gap:14px; align-items:flex-start; text-align:left; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px; color:var(--ink);}
+  .tile:hover{border-color:var(--teal);}
+  .tile-ic{width:40px; height:40px; border-radius:10px; background:#e0f1f0; color:var(--teal-dark); display:grid; place-items:center; flex:none;}
+  .tile-t{display:flex; align-items:center; gap:8px; font-weight:700; font-size:.97rem;}
+  .tile-d{display:block; font-size:.84rem; color:var(--ink-soft); margin-top:2px; line-height:1.4;}
+  .kv{display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.92rem;}
+  .kv span{color:var(--ink-soft);} .kv b{text-align:right; font-weight:600; word-break:break-word;}
+
+  /* modals + login */
+  .modal-overlay{background:rgba(20,33,61,.62);}
+  .modal-box{border-radius:16px;}
+  .btn-teal, .btn-cancel{border-radius:10px;}
+  .login-card{border-radius:16px;}
+  .login-card button{border-radius:10px;}
+
+  @media (max-width:900px){ .summary-grid-6{grid-template-columns:1fr 1fr;} }
+  @media (max-width:700px){
+    main{padding-top:18px;}
+    .topbar-brand span{display:none;}
+    .topbar-brand img{width:32px; height:32px;}
+    .topbar-brand strong{max-width:46vw; font-size:.92rem;}
+    .hide-sm{display:none;}
+    .bar-actions .btn{padding:8px 11px;}
+    .tabs button{padding:11px 13px 10px;}
+    .page-head h2{font-size:1.4rem;}
+  }
+  @media (max-width:480px){ .hide-xs{display:none;} .summary-card .value{font-size:1.3rem;} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
 </style>
 </head>
 <body>
@@ -523,39 +628,46 @@
 <!-- ================= DASHBOARD ================= -->
 <div id="dashboard">
   <header class="topbar">
-    <div class="wrap">
-      <div class="topbar-brand">
-        <img src="logo.png" alt="" onerror="this.style.background='#fff'; this.src='';">
-        <div>
-          <strong>Sankalp Computer Classes</strong>
-          <span id="roleLabel">Admin dashboard</span>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" href="#monthlyFeeStatusPanel">Fee status</a>
-        <a class="btn btn-outline" href="#quizScoresPanel">Quiz scores</a>
-        <button class="btn btn-outline admin-only" onclick="openPanelModal('certModal')">Certificates</button>
-        <button class="btn btn-outline admin-only" onclick="openPanelModal('batchModal')">Batch access</button>
-        <button class="btn btn-outline" onclick="pracOpen()">+ Practical</button>
-        <button class="btn btn-outline admin-only" onclick="noteOpen()">+ Notes</button>
-        <button class="btn btn-outline admin-only" onclick="matOpen()">Materials</button>
-        <button class="btn btn-outline admin-only" onclick="tcOpen()">👩‍🏫 Teachers</button>
-        <button class="btn btn-outline" onclick="apOpen()"><span id="apBtnLabel">Approvals</span> <span id="apBadge" style="color:var(--gold);font-weight:800"></span></button>
-        <button class="btn btn-outline" onclick="openPanelModal('pxModal')">Submissions <span id="pxBadge" style="color:var(--gold);font-weight:800"></span></button>
-        <button class="btn btn-outline" onclick="xpOpen()">Expenses</button>
-        <button class="btn btn-gold" onclick="openStudentModal()">+ New Admission</button>
-        <button class="btn btn-outline" onclick="refreshAll()">Refresh data</button>
-        <button class="btn btn-outline" onclick="pwOpen()">Change password</button>
-        <button class="btn btn-outline" onclick="logout()">Logout</button>
+  <div class="wrap bar-top">
+    <div class="topbar-brand">
+      <img src="logo.png" alt="" onerror="this.style.background='#fff'; this.src='';">
+      <div style="min-width:0;">
+        <strong>Sankalp Computer Classes</strong>
+        <span id="roleLabel">Admin dashboard</span>
       </div>
     </div>
-  </header>
+    <div class="bar-actions">
+      <button class="btn btn-gold" onclick="openStudentModal()" aria-label="New admission"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="hide-xs">New admission</span></button>
+      <button class="btn btn-quiet" onclick="apOpen()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span class="hide-sm" id="apBtnLabel">Approvals</span><span class="count" id="apBadge"></span></button>
+      <div class="menu">
+        <button class="btn btn-quiet" id="acctBtn" onclick="toggleAcct(event)" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><span class="avatar" id="acctAv">A</span><span class="hide-sm" id="acctName">Account</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu-pop" id="acctPop">
+          <div class="menu-head"><b id="acctWho">Admin</b><span id="acctRole">Administrator</span></div>
+          <button onclick="refreshAll(); closeAcct()">Refresh data</button>
+          <button onclick="pwOpen(); closeAcct()">Change password</button>
+          <button class="danger" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="wrap tabs" id="mainTabs" aria-label="Sections">
+    <button class="on" data-view="overview" onclick="showView('overview')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</button>
+    <button data-view="students" onclick="showView('students')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Students</button>
+    <button data-view="fees" onclick="showView('fees')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 9h12M6 4c6 0 8 2 8 5s-2 5-8 5l8 6"/></svg>Fees</button>
+    <button data-view="quiz" onclick="showView('quiz')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>Quiz scores</button>
+    <button data-view="manage" onclick="showView('manage')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Manage</button>
+  </nav>
+</header>
 
   <main>
     <div class="wrap">
 
       <div class="status-banner" id="statusBanner"></div>
       <div id="toast"></div>
+
+      <section class="view on" data-view="overview">
+      <div class="page-head"><h2 id="greet">Namaste</h2><p id="todayLine"></p></div>
+      <div class="attn" id="attnRow"></div>
 
       <div class="summary-grid summary-grid-6">
         <div class="summary-card">
@@ -595,6 +707,9 @@
         </div>
       </div>
 
+      </section>
+
+      <section class="view" data-view="students">
       <div class="panel">
         <div class="panel-head">
           <h3>Students (<span id="studentCount">0</span>)</h3>
@@ -607,18 +722,18 @@
         </div>
         <div class="table-scroll">
           <table>
-            <thead>
-              <tr>
-                <th>Student ID</th><th>Name</th><th>Course</th><th>Batch</th><th>Status</th><th>Admission date</th><th>Adm. fee</th><th>Adm. fee status</th><th>Monthly fee</th><th>Father</th><th>Mother</th><th>Phone</th><th>DOB</th><th>Apaar ID</th><th>Aadhar</th><th>Docs</th><th>Actions</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Student</th><th>Course and batch</th><th>Status</th><th>Admission fee</th><th>Monthly fee</th><th>Phone</th><th>Actions</th></tr></thead>
             <tbody id="studentsBody">
-              <tr class="empty-row"><td colspan="16">Loading…</td></tr>
+              <tr class="empty-row"><td colspan="7">Loading…</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
+      </section>
+
+      <section class="view" data-view="fees">
+      <div class="seg" role="tablist" aria-label="Fee views"><button class="on" data-fv="month" onclick="fvShow('month')">Monthly status</button><button data-fv="records" onclick="fvShow('records')">All fee records</button></div>
       <div class="panel" id="monthlyFeeStatusPanel">
         <div class="panel-head">
           <h3>Monthly fee status</h3>
@@ -639,7 +754,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="feeRecordsPanel" style="display:none;">
         <div class="panel-head">
           <h3>Fee records (<span id="feeCount">0</span>)</h3>
           <input type="text" id="feeSearch" placeholder="Search by name or month..." oninput="renderFees()">
@@ -656,6 +771,9 @@
         </div>
       </div>
 
+      </section>
+
+      <section class="view" data-view="quiz">
       <div class="panel" id="quizScoresPanel">
         <div class="panel-head">
           <h3>Quiz scores (<span id="quizScoreCount">0</span>)</h3>
@@ -664,7 +782,7 @@
               <option value="">All chapters</option>
             </select>
             <input type="text" id="quizScoreSearch" placeholder="Search by name..." oninput="renderQuizScores()">
-            <button class="btn btn-outline" onclick="loadQuizScores()" style="padding:8px 14px; font-size:.85rem;">Refresh</button>
+            <button class="btn btn-ghost" onclick="loadQuizScores()" style="padding:8px 14px; font-size:.85rem;">Refresh</button>
           </div>
         </div>
         <div class="table-scroll">
@@ -679,6 +797,27 @@
         </div>
       </div>
 
+      </section>
+
+      <section class="view" data-view="manage">
+      <div class="page-head"><h2>Manage</h2><p>Practicals, kharcha, notes aur access — sab ek jagah.</p></div>
+      <div class="group"><h3>Practicals</h3><div class="tiles">
+        <button class="tile" onclick="openPanelModal('pxModal')"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tile-t">Practical submissions <span class="count" id="pxBadge"></span></span><span class="tile-d">Students ki files dekhein, marks aur remarks dein.</span></span></button>
+        <button class="tile" onclick="pracOpen()"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span><span><span class="tile-t">Add a practical</span><span class="tile-d">Naya practical PDF aur Excel template upload karein.</span></span></button>
+      </div></div>
+      <div class="group"><h3>Money</h3><div class="tiles">
+        <button class="tile" onclick="xpOpen()"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2z"/><path d="M8 8h8M8 12h8"/></svg></span><span><span class="tile-t">Expenses &amp; water campers</span><span class="tile-d">Kharcha add karein, camper calendar aur bill dekhein.</span></span></button>
+      </div></div>
+      <div class="group admin-only"><h3>Content and access</h3><div class="tiles">
+        <button class="tile" onclick="noteOpen()"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span><span class="tile-t">Add notes</span><span class="tile-d">Course ke liye naye notes ki PDF upload karein.</span></span></button>
+        <button class="tile" onclick="matOpen()"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span><span class="tile-t">All materials</span><span class="tile-d">Saare notes aur practicals ek list mein, download ke saath.</span></span></button>
+        <button class="tile" onclick="openPanelModal('batchModal')"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span><span class="tile-t">Batch access</span><span class="tile-d">Batch ke hisaab se notes, MCQ, mock aur practicals dikhayein ya chhupayein.</span></span></button>
+        <button class="tile" onclick="openPanelModal('certModal')"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><span><span class="tile-t">Certificates</span><span class="tile-d">Certificate banayein, revoke ya restore karein.</span></span></button>
+      </div></div>
+      <div class="group admin-only"><h3>Staff</h3><div class="tiles">
+        <button class="tile" onclick="tcOpen()"><span class="tile-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M14 9h4M14 13h4"/></svg></span><span><span class="tile-t">Teacher logins</span><span class="tile-d">Teacher ka login add, block ya delete karein.</span></span></button>
+      </div></div>
+      </section>
     </div>
   </main>
 </div>
@@ -892,6 +1031,15 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="detailModal">
+  <div class="modal-box" style="max-width:520px;">
+    <h3 id="sdTitle" style="margin:0 0 2px;">Student</h3>
+    <p class="modal-sub" id="sdSub" style="margin-bottom:12px;"></p>
+    <div id="sdBody"></div>
+    <div class="modal-actions" style="margin-top:18px;"><button class="btn-cancel" onclick="closeModal('detailModal')">Close</button><button class="btn-teal" id="sdEdit">Edit student</button></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="apprModal">
   <div class="modal-box modal-wide" style="max-width:1120px;">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px;">
@@ -1060,6 +1208,7 @@
     document.getElementById('roleLabel').textContent = window.ROLE === 'teacher' ? 'Teacher panel' + (window.ME.name ? ' — ' + window.ME.name : '') : 'Admin dashboard';
     document.getElementById('loginGate').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
+    if (window.navInit) window.navInit();
     refreshAll();
   }
   async function tryLogin(){
@@ -1140,6 +1289,7 @@
     populateMonthDropdown();
     renderMonthStatus();
     renderCerts();
+    if (window.renderAttention) window.renderAttention();
   }
 
   function populateMonthDropdown(){
@@ -1222,7 +1372,7 @@
       type: 'bar',
       data: {
         labels: Object.keys(counts),
-        datasets: [{ label: 'Students', data: Object.values(counts), backgroundColor: '#0f6f6c' }]
+        datasets: [{ label: 'Students', data: Object.values(counts), backgroundColor: '#0d7a78' }]
       },
       options: {
         responsive: true,
@@ -1263,21 +1413,19 @@
       (normalize(s.name).includes(q) || normalize(s.course).includes(q) || normalize(s.studentId).includes(q) || normalize(s.batch).includes(q)));
     document.getElementById('studentCount').textContent = list.length;
     const body = document.getElementById('studentsBody');
-    if (!list.length){ body.innerHTML = '<tr class="empty-row"><td colspan="16">No students found.</td></tr>'; return; }
+    if (!list.length){ body.innerHTML = '<tr class="empty-row"><td colspan="7">No students found.</td></tr>'; return; }
     body.innerHTML = list.map(s => {
       const st = normalize(s.status || 'active');
       const pc = st === 'active' ? 'pill-paid' : st === 'inactive' ? 'pill-inactive' : 'pill-neutral';
       const adm = normalize(s.admissionFeeStatus || s.feeStatus).includes('paid');
-      const docs = [s.aadharUpload && `<a class="link-photo" href="${esc(s.aadharUpload)}" target="_blank" rel="noopener">Aadhar</a>`,
-                    s.marksheetUpload && `<a class="link-photo" href="${esc(s.marksheetUpload)}" target="_blank" rel="noopener">Marksheet</a>`].filter(Boolean).join(' · ') || '—';
       return `<tr>
-        <td>${esc(s.studentId)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.course)}</td><td>${esc(s.batch || '—')}</td>
+        <td><div class="who"><b>${esc(s.name)}</b><span>${esc(s.studentId)}</span></div></td>
+        <td>${esc(s.course)}<span class="sub">${esc(s.batch || 'No batch')}</span></td>
         <td><span class="pill ${pc}">${esc(s.status || 'Active')}</span></td>
-        <td>${formatDate(s.admissionDate)}</td><td>${formatMoney(s.admissionFee)}</td>
-        <td><span class="pill ${adm ? 'pill-paid' : 'pill-pending'}">${adm ? 'Paid' : 'Pending'}</span></td>
-        <td>${formatMoney(s.monthlyFee)}</td><td>${esc(s.fatherName || '—')}</td><td>${esc(s.motherName || '—')}</td>
-        <td>${esc(s.phone || '—')}</td><td>${formatDate(s.dob)}</td><td>${esc(s.apaarId || '—')}</td><td>${esc(s.aadharMasked || '—')}</td><td>${docs}</td>
-        <td><button class="row-btn" onclick="openStudentModal('${s.uid}')">Edit</button><button class="row-btn ${st === 'active' ? 'danger' : ''}" onclick="toggleStatus('${s.uid}')">${st === 'active' ? 'Make inactive' : 'Make active'}</button></td>
+        <td>${formatMoney(s.admissionFee)}<span class="sub"><i class="dot ${adm ? 'ok' : 'bad'}"></i>${adm ? 'Paid' : 'Pending'}</span></td>
+        <td>${formatMoney(s.monthlyFee)}</td>
+        <td>${esc(s.phone || '—')}</td>
+        <td><button class="row-btn" onclick="stDetail('${s.uid}')">Details</button><button class="row-btn" onclick="openStudentModal('${s.uid}')">Edit</button><button class="row-btn ${st === 'active' ? 'danger' : ''}" onclick="toggleStatus('${s.uid}')">${st === 'active' ? 'Make inactive' : 'Make active'}</button></td>
       </tr>`;
     }).join('');
   }
@@ -1874,7 +2022,7 @@
       const live = subs.filter(x => x.status !== 'uploading' || x.parts);
       const waiting = live.filter(x => stateOf(x) === 'waiting').length;
       const unrated = live.filter(x => stateOf(x) === 'new' || stateOf(x) === 'rejected').length;
-      $('pxBadge').textContent = isT() ? (unrated ? '(' + unrated + ')' : '') : (waiting ? '(' + waiting + ' to approve)' : (unrated ? '(' + unrated + ')' : ''));
+      $('pxBadge').textContent = isT() ? (unrated || '') : (waiting ? waiting + ' to approve' : (unrated || '')); window.pxWaiting = waiting; window.pxUnrated = unrated; if (window.renderAttention) window.renderAttention();
       const L = live
         .filter(x => { const st = stateOf(x);
           return f === 'all' || (f === 'approval' ? st === 'waiting' : f === 'rated' ? st === 'done' : (st === 'new' || st === 'rejected' || (!isT() && st === 'waiting'))); })
@@ -1933,6 +2081,66 @@
       } catch(e){ if (w) w.close(); alert('Could not open file: ' + (e.code || e.message)); }
     };
   })();
+
+  // ============ NAVIGATION / OVERVIEW / STUDENT DETAILS ============
+  function closeAcct(){ const p = document.getElementById('acctPop'); if (p){ p.classList.remove('open'); document.getElementById('acctBtn').setAttribute('aria-expanded', 'false'); } }
+  window.closeAcct = closeAcct;
+  window.toggleAcct = e => { e.stopPropagation(); const p = document.getElementById('acctPop'), o = !p.classList.contains('open'); p.classList.toggle('open', o); document.getElementById('acctBtn').setAttribute('aria-expanded', String(o)); };
+  document.addEventListener('click', e => { if (!e.target.closest('.menu')) closeAcct(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAcct(); });
+  window.showView = v => {
+    document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.dataset.view === v));
+    document.querySelectorAll('#mainTabs button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+    closeAcct(); window.scrollTo({ top: 0 });
+  };
+  window.fvShow = k => {
+    document.getElementById('monthlyFeeStatusPanel').style.display = k === 'month' ? '' : 'none';
+    document.getElementById('feeRecordsPanel').style.display = k === 'records' ? '' : 'none';
+    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.fv === k));
+  };
+  window.navInit = () => {
+    const me = window.ME || {}, T = window.ROLE === 'teacher', nm = me.name || (T ? 'Teacher' : 'Admin');
+    document.getElementById('acctName').textContent = nm; document.getElementById('acctAv').textContent = nm.trim().charAt(0).toUpperCase();
+    document.getElementById('acctWho').textContent = nm; document.getElementById('acctRole').textContent = T ? 'Teacher' : 'Administrator';
+    document.getElementById('greet').textContent = 'Namaste' + (me.name ? ', ' + me.name.trim().split(' ')[0] : '');
+    document.getElementById('todayLine').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    showView('overview'); fvShow('month'); renderAttention();
+  };
+  // "Needs attention": only things that actually have a count; opens the right window/tab in one click
+  window.renderAttention = () => {
+    const el = document.getElementById('attnRow'); if (!el) return;
+    const T = window.ROLE === 'teacher', fees = parseInt((document.getElementById('statPendingThisMonth') || {}).textContent, 10) || 0;
+    const C = (n, t, sub, go) => ({ n, t, sub, go });
+    const L = T ? [
+      C(window.apPendingN || 0, 'Your requests waiting', 'Admin ki approval baaki hai', 'apOpen()'),
+      C(window.pxUnrated || 0, 'Practicals to mark', 'Students ne submit kiye', "openPanelModal('pxModal')"),
+      C(fees, 'Monthly fees pending', 'Is mahine ke', "showView('fees')")
+    ] : [
+      C(window.apPendingN || 0, 'Requests to approve', 'Admission, fee, kharcha…', 'apOpen()'),
+      C(window.pracPending || 0, 'Practicals to publish', 'Teacher ne upload kiye', 'pracOpen()'),
+      C(window.pxWaiting || 0, 'Marks to approve', 'Teacher ke diye marks', "openPanelModal('pxModal')"),
+      C(window.pxUnrated || 0, 'Practicals not marked', 'Students ne submit kiye', "openPanelModal('pxModal')"),
+      C(fees, 'Monthly fees pending', 'Is mahine ke', "showView('fees')")
+    ];
+    const hot = L.filter(x => x.n > 0);
+    el.innerHTML = hot.length ? hot.map(x => '<button onclick="' + x.go + '"><span class="n">' + x.n + '</span><span class="t">' + x.t + '<small>' + x.sub + '</small></span></button>').join('')
+      : '<div class="attn-clear">Abhi kuch pending nahi hai — sab up to date.</div>';
+  };
+  window.stDetail = uid => {
+    const s = allStudents.find(x => x.uid === uid); if (!s) return;
+    const kv = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + (v || '—') + '</b></div>';
+    const adm = normalize(s.admissionFeeStatus || s.feeStatus).includes('paid');
+    const docs = [s.aadharUpload && '<a class="link-photo" href="' + esc(s.aadharUpload) + '" target="_blank" rel="noopener">Aadhar</a>', s.marksheetUpload && '<a class="link-photo" href="' + esc(s.marksheetUpload) + '" target="_blank" rel="noopener">Marksheet</a>'].filter(Boolean).join(' · ');
+    document.getElementById('sdTitle').textContent = s.name || 'Student';
+    document.getElementById('sdSub').textContent = (s.studentId || '') + ' · ' + (s.course || '') + (s.batch ? ' · ' + s.batch : '');
+    document.getElementById('sdBody').innerHTML = kv('Status', esc(s.status || 'Active')) + kv('Admission date', formatDate(s.admissionDate)) +
+      kv('Admission fee', formatMoney(s.admissionFee) + ' (' + (adm ? 'Paid' : 'Pending') + ')') + kv('Monthly fee', formatMoney(s.monthlyFee)) +
+      kv('Father', esc(s.fatherName)) + kv('Mother', esc(s.motherName)) + kv('Phone', esc(s.phone)) + kv('Date of birth', formatDate(s.dob)) +
+      kv('Apaar ID', esc(s.apaarId)) + kv('Aadhar', esc(s.aadharMasked)) + kv('Documents', docs);
+    document.getElementById('sdEdit').onclick = () => { closeModal('detailModal'); openStudentModal(uid); };
+    document.getElementById('detailModal').classList.add('open');
+  };
+  document.getElementById('detailModal').addEventListener('click', function(e){ if (e.target === this) closeModal('detailModal'); });
 
   // ============ TEACHER LOGINS (admin) + CHANGE PASSWORD ============
   (function(){
@@ -2033,7 +2241,7 @@
     window.apOpen = () => { openPanelModal('apprModal'); window.apStart(); apRender(); };
     window.apBadge = () => {
       const n = items.filter(a => a.status === 'pending').length, p = isT() ? 0 : (window.pracPending || 0);
-      $('apBadge').textContent = (n + p) ? '(' + (n + p) + ')' : '';
+      window.apPendingN = n; $('apBadge').textContent = (n + p) || ''; if (window.renderAttention) window.renderAttention();
     };
     const detail = a => {
       const p = a.payload || {};
