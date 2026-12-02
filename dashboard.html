@@ -253,6 +253,9 @@
     table.stack td::before{content:attr(data-label); color:var(--ink-2); font-size:.84rem; text-align:left; flex:0 0 auto;}
     table.stack tr.grp{padding:0;} table.stack tr.grp td{display:block; text-align:left; padding:8px 14px;} table.stack tr.grp td::before{content:none;}
   }
+  .ms-res{display:flex; gap:28px; flex-wrap:wrap; border-radius:12px; padding:14px 18px; margin:14px 0;}
+  .ms-res.ok{background:var(--ok-bg);} .ms-res.bad{background:var(--warn-bg);}
+  .ms-res span{display:block; font-size:.84rem; color:var(--ink-2);} .ms-res b{font-family:"Bricolage Grotesque"; font-size:1.2rem;}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important; transition:none !important;}}
 
 </style>
@@ -283,6 +286,7 @@
     <button data-tab="notes">Notes</button>
     <button data-tab="practice">MCQ &amp; mock tests</button>
     <button data-tab="scores">My scores</button>
+    <button data-tab="marksheet">Marksheet</button>
   </div>
 </nav>
 
@@ -329,6 +333,11 @@
         <div class="sec-head"><h2>Mock tests</h2><span class="sub">Full-length exam practice</span></div>
         <div class="notes-list" id="mockList"><div class="empty-note">Loading mock tests…</div></div>
       </div>
+    </div>
+
+    <div class="view" data-view="marksheet" hidden>
+      <div class="sec-head"><h2>My marksheet</h2><button class="tpl-dl" id="msPrint">Print marksheet</button></div>
+      <div id="msBody"><div class="empty-note">Preparing your marksheet…</div></div>
     </div>
 
     <div class="view" data-view="scores" hidden>
@@ -590,6 +599,7 @@ function renderHome(){
   if (n) el.innerHTML = `<div class="next"><div><span class="sub">Next practical to submit</span><h2>${pxEsc(n.p.title)}</h2><p class="sub">${pxEsc(n.c.label)}${pxTodo.length > 1 ? ', plus ' + (pxTodo.length - 1) + ' more' : ''}</p></div><button class="px-up" onclick="showTab('practicals')">Go to practicals</button></div>`;
   else if (list.length) el.innerHTML = '<div class="next done"><div><h2>All practicals submitted</h2><p class="sub">Check the Practicals tab for your marks and remarks.</p></div></div>';
   else el.innerHTML = '';
+  renderMarksheet();
 }
 // Any file type except executables / web pages (these could be unsafe when the teacher opens them)
 const PX_BLOCK = /\.(exe|bat|cmd|com|msi|scr|pif|js|jse|vbs|vbe|wsf|ps1|sh|jar|apk|dll|app|html?|svg)$/i;
@@ -634,6 +644,59 @@ document.getElementById('pxFile').addEventListener('change', async e => {
     alert('Upload failed. Please try again. (' + (err.code || err.message) + ')');
     btn.disabled = false; btn.textContent = label;
   }
+});
+
+// ── Marksheet (read-only, auto-calculated) ──
+let qLoaded = false;
+const msLow = v => String(v || '').trim().toLowerCase(), msF = x => String(Math.round(x * 10) / 10);
+const msGrade = p => p >= 90 ? 'O (Outstanding)' : p >= 80 ? 'A+ (Excellent)' : p >= 70 ? 'A (Very Good)' : p >= 60 ? 'B+ (Good)' : p >= 50 ? 'B (Above Average)' : p >= 40 ? 'C (Satisfactory)' : 'F (Fail)';
+const msDiv = p => p >= 75 ? 'Distinction' : p >= 60 ? 'First Division' : p >= 50 ? 'Second Division' : 'Pass Class';
+function msSheet(){
+  const WT = 50, PASS = 40, rows = new Map(), qmap = {}, pk = {};
+  const row = (n, label) => {
+    if (!rows.has(n)) rows.set(n, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
+    const r = rows.get(n); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
+  };
+  (window.STATIC_CHAPTERS || []).filter(c => msLow(c.course) === msLow(student.course) && !/mock/i.test(c.id || '')).forEach(c => {
+    const n = chNum(c.id); if (n == null) return; const r = row(n, c.chapter); r.theory = true; qmap[c.id] = r;
+  });
+  (window._pxList || []).forEach(p => { const c = chOf(p), r = row(c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
+  let unrated = 0;
+  Object.values(mySubs).filter(attempted).forEach(x => {
+    let r = pk[x.practicalKey]; if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.label); r.asg++; }
+    if (x.rating != null){ r.done++; r.obt += Number(x.rating); } else unrated++;
+  });
+  quizRows.forEach(q => { const r = qmap[q.cid]; if (r) r.th = Math.max(r.th == null ? 0 : r.th, +q.bestPct); });
+  const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n), tR = list.filter(r => r.theory);
+  const asg = list.reduce((a, r) => a + r.asg, 0), done = list.reduce((a, r) => a + r.done, 0), obt = list.reduce((a, r) => a + r.obt, 0);
+  const thP = tR.length ? tR.reduce((a, r) => a + (r.th || 0), 0) / tR.length : null, prP = asg ? obt / (asg * 10) * 100 : null;
+  let wT = WT, wP = 100 - WT; if (thP == null){ wT = 0; wP = 100; } if (prP == null){ wP = 0; wT = 100; }
+  if (thP == null && prP == null) return '<div class="empty-note">Marksheet will appear once chapters and practicals are added for your course.</div>';
+  const fin = (thP || 0) * wT / 100 + (prP || 0) * wP / 100, missT = tR.filter(r => r.th == null).length, missP = asg - done;
+  const pass = (thP == null || thP >= PASS) && (prP == null || prP >= PASS), prov = missT || missP || unrated;
+  const body = list.map(r => {
+    const pp = r.asg ? r.obt / (r.asg * 10) * 100 : null;
+    const wt = r.theory && r.asg ? (r.th || 0) * wT / 100 + pp * wP / 100 : r.theory ? r.th || 0 : pp;
+    return `<tr><td data-label="Chapter"><b>${pxEsc(r.label)}</b></td><td data-label="Theory (best quiz)">${r.theory ? (r.th == null ? 'Not attempted' : msF(r.th) + '%') : '—'}</td><td data-label="Practicals done">${r.asg ? r.done + '/' + r.asg : '—'}</td><td data-label="Practical marks">${r.asg ? msF(r.obt) + '/' + r.asg * 10 : '—'}</td><td data-label="Chapter total"><b>${wt == null ? '—' : msF(wt) + '%'}</b></td></tr>`;
+  }).join('');
+  const comp = (n, mx, ob, ok) => mx ? `<tr><td data-label="Component">${n}</td><td data-label="Max marks">${msF(mx)}</td><td data-label="Pass marks">${msF(mx * PASS / 100)}</td><td data-label="Obtained"><b>${msF(ob)}</b></td><td data-label="Result">${ok ? 'Pass' : 'Fail'}</td></tr>` : '';
+  const notes = [missT && missT + ' chapter quiz(zes) not attempted', missP && missP + ' practical(s) not submitted or rated yet'].filter(Boolean);
+  return `<div class="quiz-table-wrap"><table class="stack"><thead><tr><th>Chapter</th><th>Theory (best quiz)</th><th>Practicals done</th><th>Practical marks</th><th>Chapter total</th></tr></thead><tbody>${body}</tbody></table></div>` +
+    `<div class="quiz-table-wrap" style="margin-top:14px"><table class="stack"><thead><tr><th>Component</th><th>Max marks</th><th>Pass marks</th><th>Obtained</th><th>Result</th></tr></thead><tbody>` +
+    comp('Theory', wT, (thP || 0) * wT / 100, thP >= PASS) + comp('Practical', wP, (prP || 0) * wP / 100, prP >= PASS) +
+    `<tr class="grp"><td data-label="Component">Grand total</td><td data-label="Max marks">100</td><td data-label="Pass marks">${PASS}</td><td data-label="Obtained">${msF(fin)}</td><td data-label="Result">${prov ? 'Provisional' : pass ? 'Pass' : 'Fail'}</td></tr></tbody></table></div>` +
+    `<div class="ms-res ${pass ? 'ok' : 'bad'}"><div><span>Percentage</span><b>${msF(fin)}%</b></div><div><span>Grade</span><b>${pass ? msGrade(fin) : 'F (Fail)'}</b></div><div><span>Division</span><b>${pass ? msDiv(fin) : '—'}</b></div></div>` +
+    (prov ? `<p class="sub">Provisional: ${pxEsc(notes.join('; '))}${unrated ? (notes.length ? '; ' : '') + unrated + ' submission(s) awaiting rating' : ''}. Pending items are counted as 0 for now.</p>` : '') +
+    `<p class="sub">Theory is your best quiz score in each chapter; practicals are marked out of 10. Weightage: 50% theory, 50% practical; pass mark ${PASS}% in each.</p>`;
+}
+function renderMarksheet(){
+  const el = document.getElementById('msBody'); if (!el) return;
+  el.innerHTML = qLoaded && window._pxList ? msSheet() : '<div class="empty-note">Preparing your marksheet…</div>';
+}
+document.getElementById('msPrint').addEventListener('click', () => {
+  const w = window.open('', '_blank'); if (!w) return;
+  w.document.write(`<!doctype html><title>Marksheet - ${pxEsc(student.name)}</title><style>body{font:14px Arial,sans-serif;margin:28px;color:#111}h1{text-align:center;margin:0;font-size:22px}h2{text-align:center;margin:4px 0 16px;font-size:15px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px}.ms-res span{display:block;font-size:12px}.sub{font-size:12px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}</style><h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${pxEsc(student.name)}</b></div><div>Student ID: <b>${pxEsc(student.studentId)}</b></div><div>Course: <b>${pxEsc(student.course)}</b></div><div>Batch: ${pxEsc(student.batch || '—')}</div></div>` + msSheet() + '<p style="margin-top:60px;text-align:right">Director</p>');
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
 });
 
 // ── Tabs ───────────────────────────────────────────────────────────────
@@ -772,7 +835,7 @@ async function loadQuizHistory(){
     });
     const last = sorted[0];
     const m = meta.find(c => c.id === cid);
-    return { chapter: m?m.chapter:cid, bestPct:best.pct, attempts:attempts.length, lastDate:last.date||'—', retryUrl:m?m.url:'#' };
+    return { cid, chapter: m?m.chapter:cid, bestPct:best.pct, attempts:attempts.length, lastDate:last.date||'—', retryUrl:m?m.url:'#' };
   });
 }
 function pctClass(p){ return p>=80?'pct-great':p>=60?'pct-good':'pct-low'; }
@@ -825,7 +888,7 @@ waitForFirebase(async function(){
   renderMCQList(loadMCQList());
   renderMockList(loadMockList());
   // 2) Quiz history
-  loadQuizHistory().then(r => { quizRows = r; renderQuizHistory(r); renderHome(); });
+  loadQuizHistory().then(r => { quizRows = r; qLoaded = true; renderQuizHistory(r); renderHome(); });
 }, function(){
   renderNotes(loadNotes());
   renderPracticals(loadPracticals());
