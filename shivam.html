@@ -217,7 +217,7 @@
     const pb = await pracB64(pdf), tb = tpl ? await pracB64(tpl) : '';
     const pn = Math.ceil(pb.length / PRAC_CH), tn = tb ? Math.ceil(tb.length / PRAC_CH) : 0, total = pn + tn;
     let done = 0;
-    await setDoc(ref, { title: meta.title, course: meta.course, type: 'PDF', fileName: meta.fileName, tplName: meta.tplName || '', tplType: meta.tplType || '',
+    await setDoc(ref, { title: meta.title, course: meta.course, type: meta.type || 'PDF', fileType: meta.fileType || '', chapter: meta.chapter || '', fileName: meta.fileName, tplName: meta.tplName || '', tplType: meta.tplType || '',
       pdfParts: 0, tplParts: 0, status: 'uploading', addedBy: meta.addedBy || '', createdAt: serverTimestamp() });
     for (let i = 0; i < pn; i++) { await setDoc(doc(quizDb, 'practicals', ref.id, 'parts', 'p' + i), { data: pb.slice(i * PRAC_CH, (i + 1) * PRAC_CH) }); if (onProg) onProg(++done / total); }
     for (let i = 0; i < tn; i++) { await setDoc(doc(quizDb, 'practicals', ref.id, 'parts', 'x' + i), { data: tb.slice(i * PRAC_CH, (i + 1) * PRAC_CH) }); if (onProg) onProg(++done / total); }
@@ -1085,15 +1085,16 @@
 <div class="modal-overlay" id="pracModal">
   <div class="modal-box modal-wide" style="max-width:860px;">
     <h3 style="margin:0 0 4px;">🛠️ Add new Practical</h3>
-    <p class="modal-sub">Naya practical PDF aur (optional) Excel template yahin se upload karein. Puraane practicals jaise hain waise hi rahenge.</p>
+    <p class="modal-sub">Naya practical file (PDF, DOCX, ODT, XLSX, ODS... koi bhi) aur (optional) template yahin se upload karein. Puraane practicals jaise hain waise hi rahenge.</p>
     <div class="modal-alert" id="pracAlert"></div>
     <div class="form-field"><label>Practical title</label><input type="text" id="pracTitle" maxlength="120" placeholder="e.g. Excel Practical - Student Marksheet" autocomplete="off"></div>
     <div class="form-field"><label>Course</label>
       <input type="text" id="pracCourse" list="pracCourseList" placeholder="e.g. CCC" autocomplete="off">
       <datalist id="pracCourseList"><option value="CCC"><option value="DCA"><option value="ADCA"><option value="Tally"><option value="MS Office"><option value="O Level"><option value="Typing"></datalist>
     </div>
-    <div class="form-field"><label>Practical file (PDF, max 8 MB)</label><input type="file" id="pracPdf" accept=".pdf,application/pdf"></div>
-    <div class="form-field"><label>Excel template for students (optional, .xlsx / .xls / .xlsm, max 3 MB)</label><input type="file" id="pracTpl" accept=".xlsx,.xls,.xlsm"></div>
+    <div class="form-field"><label>Chapter (optional, e.g. 3 or Chapter 3 - Word Processing)</label><input type="text" id="pracChapter" maxlength="80" placeholder="e.g. 3" autocomplete="off"></div>
+    <div class="form-field"><label>Practical file (any file: PDF, DOCX, ODT, XLSX, ODS... max 8 MB)</label><input type="file" id="pracPdf"></div>
+    <div class="form-field"><label>Template file for students (optional, any file: XLSX, ODS, DOCX, ODT... max 3 MB)</label><input type="file" id="pracTpl"></div>
     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
       <button class="btn-teal" id="pracBtn" onclick="pracUpload()">⬆️ Upload practical</button>
       <span id="pracMsg" style="font-size:.85rem; color:var(--ink-soft);"></span>
@@ -2070,7 +2071,7 @@
     };
     window.pxView = async id => {
       const x = subs.find(s => s.id === id); if (!x) return;
-      const viewable = /pdf|image/.test(x.fileType || '');
+      const viewable = /pdf|image\/(png|jpe?g|gif|webp)/.test(x.fileType || '') && /\.(pdf|png|jpe?g|gif|webp)$/i.test(x.fileName || '');
       const w = viewable ? window.open('', '_blank') : null;
       try {
         const bin = atob(await window.pxFetchFile(id, x.parts || 0)), arr = new Uint8Array(bin.length);
@@ -2311,12 +2312,16 @@
     const E = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     let list = [], pending = [];
     const when = x => x.createdAt && x.createdAt.toDate ? x.createdAt.toDate().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+    const pxBad = n => /\.(exe|bat|cmd|com|msi|scr|pif|js|jse|vbs|vbe|wsf|ps1|sh|jar|apk|dll|app|html?|svg)$/i.test(n);
+    const pxExt = n => { const m = String(n || '').match(/\.([a-z0-9]+)$/i); return m ? m[1].toUpperCase() : 'FILE'; };
+    const MIME = { pdf:'application/pdf', doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', odt:'application/vnd.oasis.opendocument.text', ods:'application/vnd.oasis.opendocument.spreadsheet', odp:'application/vnd.oasis.opendocument.presentation', xls:'application/vnd.ms-excel', xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xlsm:'application/vnd.ms-excel.sheet.macroEnabled.12', csv:'text/csv', ppt:'application/vnd.ms-powerpoint', pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt:'text/plain', rtf:'application/rtf', zip:'application/zip', png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg' };
+    const pxMime = f => f.type || MIME[pxExt(f.name).toLowerCase()] || 'application/octet-stream';
     const say = (t, color) => { $('pracMsg').textContent = t; $('pracMsg').style.color = color || 'var(--ink-soft)'; };
 
     // Put the Firestore practicals into window.STATIC_PRACTICALS so "Batch access" can show/hide them too (key = "fs_<id>").
     function mergeIntoStatic(){
       const base = (window.STATIC_PRACTICALS || []).filter(p => !p.fsId);
-      window.STATIC_PRACTICALS = base.concat(list.map(x => ({ title: x.title, course: x.course, type: 'PDF', file: 'fs_' + x.id, fsId: x.id })));
+      window.STATIC_PRACTICALS = base.concat(list.map(x => ({ title: x.title, course: x.course, type: x.type || 'PDF', chapter: x.chapter || '', file: 'fs_' + x.id, fsId: x.id })));
     }
     function renderPending(){
       const admin = window.ROLE !== 'teacher';
@@ -2333,11 +2338,12 @@
     }
     window.pracView = async id => {
       const x = pending.find(p => p.id === id) || list.find(p => p.id === id); if (!x) return;
-      const w = window.open('', '_blank');
+      const isPdf = !x.fileType || /pdf/i.test(x.fileType), w = isPdf ? window.open('', '_blank') : null;
       try {
         const bin = atob(await window.matFetch('practicals', id, 'p', x.pdfParts || 0)), arr = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        w.location.href = URL.createObjectURL(new Blob([arr], { type: 'application/pdf' }));
+        const u = URL.createObjectURL(new Blob([arr], { type: x.fileType || 'application/pdf' }));
+        if (w) w.location.href = u; else { const a = document.createElement('a'); a.href = u; a.download = x.fileName || 'file'; document.body.appendChild(a); a.click(); a.remove(); }
       } catch(e){ if (w) w.close(); alert('File open nahi hui: ' + (e.code || e.message)); }
     };
     window.pracApprove = async id => {
@@ -2368,17 +2374,16 @@
       const title = $('pracTitle').value.trim(), course = $('pracCourse').value.trim();
       const pdf = $('pracPdf').files[0], tpl = $('pracTpl').files[0];
       if (!title || !course){ say('Title aur Course dono bharein.', '#b3261e'); return; }
-      if (!pdf){ say('Practical ki PDF file chunein.', '#b3261e'); return; }
-      if (!/\.pdf$/i.test(pdf.name)){ say('Practical file sirf PDF honi chahiye.', '#b3261e'); return; }
-      if (pdf.size > 8 * 1024 * 1024){ say('PDF 8 MB se badi hai — compress karke dobara try karein.', '#b3261e'); return; }
-      if (tpl && !/\.(xlsx|xls|xlsm)$/i.test(tpl.name)){ say('Template sirf Excel file (.xlsx/.xls/.xlsm) ho.', '#b3261e'); return; }
+      if (!pdf){ say('Practical ki file chunein.', '#b3261e'); return; }
+      if (pxBad(pdf.name) || (tpl && pxBad(tpl.name))){ say('Ye file type allowed nahi hai (exe, bat, js, html, svg jaisi files block hain).', '#b3261e'); return; }
+      if (pdf.size > 8 * 1024 * 1024){ say('File 8 MB se badi hai — compress karke dobara try karein.', '#b3261e'); return; }
       if (tpl && tpl.size > 3 * 1024 * 1024){ say('Excel template 3 MB se badi hai.', '#b3261e'); return; }
       if (!window.pracFsAdd){ say('Firebase abhi load ho raha hai, thodi der baad try karein.', '#b3261e'); return; }
       const btn = $('pracBtn'); btn.disabled = true; say('Uploading… 0%');
       try {
-        await window.pracFsAdd({ title, course, fileName: pdf.name, tplName: tpl ? tpl.name : '', tplType: tpl ? tpl.type : '', addedBy: window.ROLE === 'teacher' ? ((window.ME && window.ME.name) || 'Teacher') : '' }, pdf, tpl,
+        await window.pracFsAdd({ title, course, chapter: $('pracChapter').value.trim(), fileName: pdf.name, type: pxExt(pdf.name), fileType: pxMime(pdf), tplName: tpl ? tpl.name : '', tplType: tpl ? pxMime(tpl) : '', addedBy: window.ROLE === 'teacher' ? ((window.ME && window.ME.name) || 'Teacher') : '' }, pdf, tpl,
           p => say('Uploading… ' + Math.round(p * 100) + '%'));
-        $('pracTitle').value = ''; $('pracPdf').value = ''; $('pracTpl').value = '';
+        $('pracTitle').value = ''; $('pracChapter').value = ''; $('pracPdf').value = ''; $('pracTpl').value = '';
         say(window.ROLE === 'teacher' ? '✅ Upload ho gaya — admin approve karega tab ' + course + ' ke students ko dikhega.' : '✅ Practical add ho gaya — ' + course + ' ke students ko dikhega.', '#1a7f4b');
         await window.pracSync();
       } catch(e){
@@ -2466,8 +2471,8 @@
       $('matCount').textContent = L.length;
       $('matRows').innerHTML = L.length ? L.map(r => {
         const dl = r.x
-          ? '<button class="row-btn" onclick="matDownload(\'' + r.coll + '\',\'' + E(r.x.id) + '\',\'pdf\')">⬇ PDF</button>' +
-            (r.x.tplParts ? '<button class="row-btn" onclick="matDownload(\'' + r.coll + '\',\'' + E(r.x.id) + '\',\'tpl\')">⬇ Excel</button>' : '')
+          ? '<button class="row-btn" onclick="matDownload(\'' + r.coll + '\',\'' + E(r.x.id) + '\',\'pdf\')">⬇ File</button>' +
+            (r.x.tplParts ? '<button class="row-btn" onclick="matDownload(\'' + r.coll + '\',\'' + E(r.x.id) + '\',\'tpl\')">⬇ Template</button>' : '')
           : '<a class="row-btn" style="text-decoration:none;display:inline-block" href="' + E(r.file) + '" download target="_blank" rel="noopener">⬇ Download</a>';
         return '<tr><td>' + (r.kind === 'Notes' ? '📖 Notes' : '🛠️ Practical') + '</td><td><b>' + E(r.title) + '</b></td><td>' + E(r.course) + '</td><td>' + r.src + '</td><td>' + (r.x ? when(r.x) : '—') + '</td><td style="white-space:nowrap">' + dl + '</td></tr>';
       }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-soft);padding:20px">Koi material nahi mila.</td></tr>';
@@ -2479,7 +2484,7 @@
       try {
         const bin = atob(await window.matFetch(coll, id, tpl ? 'x' : 'p', n || 0)), arr = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        const url = URL.createObjectURL(new Blob([arr], { type: tpl ? (x.tplType || 'application/octet-stream') : 'application/pdf' }));
+        const url = URL.createObjectURL(new Blob([arr], { type: tpl ? (x.tplType || 'application/octet-stream') : (x.fileType || 'application/pdf') }));
         const a = document.createElement('a'); a.href = url; a.download = (tpl ? x.tplName : x.fileName) || 'file'; document.body.appendChild(a); a.click(); a.remove();
       } catch(e){ alert('Download nahi hua: ' + (e.code || e.message)); }
     };
