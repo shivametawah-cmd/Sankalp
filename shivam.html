@@ -607,6 +607,16 @@
   }
   @media (max-width:480px){ .hide-xs{display:none;} .summary-card .value{font-size:1.3rem;} }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+  .sd-tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:12px;}
+  .sd-tabs button{background:none; border:0; border-bottom:3px solid transparent; padding:9px 16px; font:600 .92rem inherit; font-family:inherit; color:var(--ink-soft); cursor:pointer;}
+  .sd-tabs button.on{color:var(--ink); border-bottom-color:var(--gold);}
+  .ms-wrap{overflow-x:auto; margin:10px 0;} .ms-t{width:100%; border-collapse:collapse; font-size:.88rem;}
+  .ms-t th{background:#f3f6fa; color:var(--ink-soft); font-weight:600; text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  .ms-t td{padding:8px 10px; border-bottom:1px solid var(--line);} .ms-na{color:var(--danger); font-size:.82rem;}
+  .ms-total td{background:#f3f6fa; font-weight:700;}
+  .ms-res{display:flex; gap:28px; flex-wrap:wrap; border-radius:10px; padding:12px 16px; margin:12px 0;}
+  .ms-res.ok{background:#e4f5ec;} .ms-res.bad{background:#fdebe8;} .ms-res span{display:block; font-size:.8rem; color:var(--ink-soft);} .ms-res b{font-size:1.1rem;}
+  .ms-note{font-size:.84rem; color:var(--ink-soft);} .ms-cfg{font-size:.86rem; color:var(--ink-soft);} .ms-cfg input{width:62px; padding:4px 6px; border:1px solid var(--line); border-radius:6px;}
 </style>
 </head>
 <body>
@@ -1032,11 +1042,12 @@
 </div>
 
 <div class="modal-overlay" id="detailModal">
-  <div class="modal-box" style="max-width:520px;">
+  <div class="modal-box" style="max-width:780px;">
     <h3 id="sdTitle" style="margin:0 0 2px;">Student</h3>
     <p class="modal-sub" id="sdSub" style="margin-bottom:12px;"></p>
-    <div id="sdBody"></div>
-    <div class="modal-actions" style="margin-top:18px;"><button class="btn-cancel" onclick="closeModal('detailModal')">Close</button><button class="btn-teal" id="sdEdit">Edit student</button></div>
+    <div class="sd-tabs" id="sdTabs"><button class="on" data-t="p">Profile</button><button data-t="m">Marksheet</button></div>
+    <div id="sdBody"></div><div id="sdMarks" hidden></div>
+    <div class="modal-actions" style="margin-top:18px;"><button class="btn-cancel" onclick="closeModal('detailModal')">Close</button><button class="btn-cancel" id="sdPrint" hidden>Print marksheet</button><button class="btn-teal" id="sdEdit">Edit student</button></div>
   </div>
 </div>
 
@@ -2128,7 +2139,7 @@
       : '<div class="attn-clear">Abhi kuch pending nahi hai — sab up to date.</div>';
   };
   window.stDetail = uid => {
-    const s = allStudents.find(x => x.uid === uid); if (!s) return;
+    const s = allStudents.find(x => x.uid === uid); if (!s) return; window._sdStudent = s; if (window.sdTab) window.sdTab('p');
     const kv = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + (v || '—') + '</b></div>';
     const adm = normalize(s.admissionFeeStatus || s.feeStatus).includes('paid');
     const docs = [s.aadharUpload && '<a class="link-photo" href="' + esc(s.aadharUpload) + '" target="_blank" rel="noopener">Aadhar</a>', s.marksheetUpload && '<a class="link-photo" href="' + esc(s.marksheetUpload) + '" target="_blank" rel="noopener">Marksheet</a>'].filter(Boolean).join(' · ');
@@ -2490,6 +2501,118 @@
     };
     ['noteModal','matModal'].forEach(id => $(id).addEventListener('click', function(e){ if (e.target === this) closeModal(id); }));
   })();
+</script>
+
+<script>
+// ============ STUDENT MARKSHEET (tab inside the student profile) ============
+(function(){
+  const $ = id => document.getElementById(id);
+  const E = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const f1 = x => String(Math.round(x * 10) / 10);
+  const pxKey = f => String(f).replace(/[^A-Za-z0-9_-]/g, '_');
+  const low = v => String(v || '').trim().toLowerCase();
+  const cfg = () => { try { const w = JSON.parse(localStorage.getItem('msCfg') || '{}'); return { t: Math.min(90, Math.max(10, +w.t || 50)), pass: Math.min(80, Math.max(1, +w.pass || 40)) }; } catch(e){ return { t: 50, pass: 40 }; } };
+  const chNum = s => { const t = String(s || ''); const m = t.match(/ch(?:apter)?\.?[\s_-]*(\d{1,2})\b/i) || t.match(/^\s*(\d{1,2})[\s.):-]/); return m ? +m[1] : null; };
+  function chOf(x){
+    const raw = String(x.chapter || '').trim();
+    let n = /^\d{1,3}$/.test(raw) ? +raw : chNum(raw);
+    if (n == null) n = chNum(x.title);
+    return { n: n == null ? 999 : n, label: raw && !/^\d+$/.test(raw) ? raw : (n != null ? 'Chapter ' + n : 'General practicals') };
+  }
+  const grade = p => p >= 90 ? 'O (Outstanding)' : p >= 80 ? 'A+ (Excellent)' : p >= 70 ? 'A (Very Good)' : p >= 60 ? 'B+ (Good)' : p >= 50 ? 'B (Above Average)' : p >= 40 ? 'C (Satisfactory)' : 'F (Fail)';
+  const division = (p, pass) => p >= 75 ? 'Distinction' : p >= 60 ? 'First Division' : p >= 50 ? 'Second Division' : p >= pass ? 'Pass Class' : '—';
+
+  let subs = [], subsP = null, scores = [], cur = null, last = null;
+  function getSubs(){
+    if (!subsP) subsP = new Promise(res => {
+      let first = true;
+      try { window.pxListen(l => { subs = l; if (first){ first = false; res(); } else if (cur && !$('sdMarks').hidden) show(); }, () => res()); } catch(e){ res(); }
+    });
+    return subsP;
+  }
+
+  function compute(s){
+    const C = cfg(), course = low(s.course), same = x => low(x.course) === course;
+    const rows = new Map(), qmap = {}, pk = {};
+    const row = (n, label) => {
+      if (!rows.has(n)) rows.set(n, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
+      const r = rows.get(n); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
+    };
+    (window.STATIC_CHAPTERS || []).filter(same).filter(c => !/mock/i.test(c.id || '')).forEach(c => {
+      const n = chNum(c.id); if (n == null) return;
+      const r = row(n, c.chapter); r.theory = true; qmap[c.id] = r;
+    });
+    (window.STATIC_PRACTICALS || []).filter(same).forEach(p => { const c = chOf(p), r = row(c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
+    let unrated = 0;
+    subs.filter(x => (x.studentId ? x.studentId === s.studentId : low(x.name) === low(s.name)) && (x.status !== 'uploading' || x.parts)).forEach(x => {
+      let r = pk[x.practicalKey];
+      if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.label); r.asg++; }
+      if (x.rating != null){ r.done++; r.obt += Number(x.rating); } else unrated++;
+    });
+    scores.filter(a => a.studentId ? a.studentId === s.studentId : low(a.name) === low(s.name)).forEach(a => {
+      const r = qmap[a.chapterId]; if (r && a.pct != null) r.th = Math.max(r.th == null ? 0 : r.th, +a.pct);
+    });
+    const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n);
+    const tRows = list.filter(r => r.theory), asg = list.reduce((a, r) => a + r.asg, 0), done = list.reduce((a, r) => a + r.done, 0), obt = list.reduce((a, r) => a + r.obt, 0);
+    const thPct = tRows.length ? tRows.reduce((a, r) => a + (r.th || 0), 0) / tRows.length : null;
+    const prPct = asg ? obt / (asg * 10) * 100 : null;
+    let wT = C.t, wP = 100 - C.t; if (thPct == null) { wT = 0; wP = 100; } if (prPct == null) { wP = 0; wT = 100; }
+    const fin = (thPct == null && prPct == null) ? null : (thPct || 0) * wT / 100 + (prPct || 0) * wP / 100;
+    const missT = tRows.filter(r => r.th == null).length, missP = asg - done;
+    const pass = (thPct == null || thPct >= C.pass) && (prPct == null || prPct >= C.pass);
+    return { C, list, thPct, prPct, wT, wP, fin, missT, missP, unrated, pass, asg, done, obt, tN: tRows.length };
+  }
+
+  function sheetHTML(m){
+    if (m.fin == null) return '<div class="empty-row" style="padding:22px;text-align:center;color:var(--ink-soft)">Is student ke course ke liye abhi koi chapter ya practical nahi mila.</div>';
+    const rowsH = m.list.map(r => {
+      const pp = r.asg ? r.obt / (r.asg * 10) * 100 : null;
+      const parts = []; if (r.theory) parts.push((r.th || 0) * m.wT / 100); if (r.asg) parts.push((pp || 0) * m.wP / 100);
+      const wt = r.theory && r.asg ? (r.th || 0) * m.wT / 100 + pp * m.wP / 100 : r.theory ? r.th || 0 : pp;
+      return `<tr><td>${E(r.label)}</td><td>${r.theory ? (r.th == null ? '<i class="ms-na">Not attempted</i>' : f1(r.th) + '%') : '—'}</td>` +
+        `<td>${r.asg ? r.done + '/' + r.asg : '—'}</td><td>${r.asg ? f1(r.obt) + '/' + r.asg * 10 : '—'}</td><td>${pp == null ? '—' : f1(pp) + '%'}</td><td><b>${wt == null ? '—' : f1(wt) + '%'}</b></td></tr>`;
+    }).join('');
+    const tM = m.thPct == null ? null : m.thPct * m.wT / 100, pM = m.prPct == null ? null : m.prPct * m.wP / 100, pm = x => f1(x * m.C.pass / 100);
+    const comp = (name, mx, pct, ob, ok) => mx ? `<tr><td>${name}</td><td>${f1(mx)}</td><td>${pm(mx)}</td><td><b>${f1(ob)}</b></td><td><span class="pill ${ok ? 'pill-paid' : 'pill-pending'}">${ok ? 'Pass' : 'Fail'}</span></td></tr>` : '';
+    const prov = m.missT || m.missP || m.unrated;
+    const notes = [m.missT && m.missT + ' chapter ka quiz abhi attempt nahi hua', m.missP && m.missP + ' practical submit/rate hona baaki hai'].filter(Boolean);
+    return `<div class="ms-wrap"><table class="ms-t"><thead><tr><th>Chapter</th><th>Theory (best quiz)</th><th>Practicals done</th><th>Practical marks</th><th>Practical %</th><th>Chapter total</th></tr></thead><tbody>${rowsH}</tbody></table></div>` +
+      `<div class="ms-wrap"><table class="ms-t ms-sum"><thead><tr><th>Component</th><th>Max marks</th><th>Pass marks</th><th>Obtained</th><th>Result</th></tr></thead><tbody>` +
+      comp('Theory', m.wT, m.thPct, tM || 0, m.thPct >= m.C.pass) + comp('Practical', m.wP, m.prPct, pM || 0, m.prPct >= m.C.pass) +
+      `<tr class="ms-total"><td>Grand total</td><td>100</td><td>${f1(m.C.pass)}</td><td>${f1(m.fin)}</td><td>${prov ? 'Provisional' : (m.pass ? 'Pass' : 'Fail')}</td></tr></tbody></table></div>` +
+      `<div class="ms-res ${m.pass ? 'ok' : 'bad'}"><div><span>Percentage</span><b>${f1(m.fin)}%</b></div><div><span>Grade</span><b>${m.pass ? grade(m.fin) : 'F (Fail)'}</b></div><div><span>Division</span><b>${m.pass ? division(m.fin, m.C.pass) : '—'}</b></div></div>` +
+      (prov ? `<p class="ms-note">Provisional result: ${E(notes.concat(m.unrated ? [m.unrated + ' submission rating ka intezaar kar rahi hai'] : []).join('; '))}. Baaki chapters/practicals ke 0 maane gaye hain.</p>` : '');
+  }
+
+  async function show(){
+    const s = window._sdStudent; if (!s) return; cur = s; const box = $('sdMarks');
+    const C = cfg();
+    box.innerHTML = '<p class="sub" style="padding:18px 0">Marksheet ban rahi hai…</p>';
+    await getSubs();
+    const q = window.fetchAllQuizScores ? await window.fetchAllQuizScores() : null; scores = q || [];
+    if (cur !== s) return;
+    last = compute(s);
+    box.innerHTML = `<div class="ms-cfg">Theory <input type="number" id="msT" min="10" max="90" value="${C.t}"> : Practical <b id="msP">${100 - C.t}</b> &nbsp; Pass % (har component mein) <input type="number" id="msPass" min="1" max="80" value="${C.pass}"></div>` +
+      (q === null ? '<p class="ms-note">Quiz scores load nahi hue, theory 0 dikh sakti hai.</p>' : '') + sheetHTML(last);
+    const upd = () => { localStorage.setItem('msCfg', JSON.stringify({ t: +$('msT').value, pass: +$('msPass').value })); show(); };
+    $('msT').onchange = $('msPass').onchange = upd;
+  }
+
+  window.sdTab = t => {
+    document.querySelectorAll('#sdTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $('sdBody').hidden = t !== 'p'; $('sdMarks').hidden = t !== 'm'; $('sdPrint').hidden = t !== 'm';
+    if (t === 'm') show();
+  };
+  $('sdTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sdTab(b.dataset.t); });
+  $('sdPrint').onclick = () => {
+    const s = cur; if (!s || !last) return;
+    const w = window.open('', '_blank'); if (!w) return;
+    w.document.write(`<!doctype html><title>Marksheet - ${E(s.name)}</title><style>body{font:14px Arial,sans-serif;color:#111;margin:28px}h1{margin:0;font-size:22px;text-align:center}h2{text-align:center;margin:4px 0 16px;font-size:15px;font-weight:600}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-total td{font-weight:700;background:#f4f4f4}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px;margin:12px 0}.ms-res span{display:block;font-size:12px}.ms-res b{font-size:16px}.ms-note{font-size:12px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:8px}.sg{display:flex;justify-content:space-between;margin-top:70px}</style>` +
+      `<h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${E(s.name)}</b></div><div>Student ID: <b>${E(s.studentId)}</b></div><div>Father's name: ${E(s.fatherName || '—')}</div><div>Course: <b>${E(s.course)}</b></div><div>Batch: ${E(s.batch || '—')}</div><div>Date: ${new Date().toLocaleDateString('en-IN')}</div></div>` +
+      sheetHTML(last) + '<div class="sg"><span>Class teacher</span><span>Director</span></div>');
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  };
+})();
 </script>
 
 </body>
