@@ -646,56 +646,71 @@ document.getElementById('pxFile').addEventListener('change', async e => {
   }
 });
 
-// ── Marksheet (read-only, auto-calculated) ──
+// ── Marksheet (read-only). Result, grade and division show only after the institute finalizes it ──
 let qLoaded = false;
 const msLow = v => String(v || '').trim().toLowerCase(), msF = x => String(Math.round(x * 10) / 10);
 const msGrade = p => p >= 90 ? 'O (Outstanding)' : p >= 80 ? 'A+ (Excellent)' : p >= 70 ? 'A (Very Good)' : p >= 60 ? 'B+ (Good)' : p >= 50 ? 'B (Above Average)' : p >= 40 ? 'C (Satisfactory)' : 'F (Fail)';
-const msDiv = p => p >= 75 ? 'Distinction' : p >= 60 ? 'First Division' : p >= 50 ? 'Second Division' : 'Pass Class';
-function msSheet(){
+const msDiv = (p, pass) => p >= 75 ? 'Distinction' : p >= 60 ? 'First Division' : p >= 50 ? 'Second Division' : p >= pass ? 'Pass Class' : '—';
+function msCompute(){
   const WT = 50, PASS = 40, rows = new Map(), qmap = {}, pk = {};
-  const row = (n, label) => {
-    if (!rows.has(n)) rows.set(n, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
-    const r = rows.get(n); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
+  const row = (key, n, label) => {
+    if (!rows.has(key)) rows.set(key, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
+    const r = rows.get(key); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
   };
+  const meta = id => (window.STATIC_CHAPTERS || []).find(c => c.id === id);
   (window.STATIC_CHAPTERS || []).filter(c => msLow(c.course) === msLow(student.course) && !/mock/i.test(c.id || '')).forEach(c => {
-    const n = chNum(c.id); if (n == null) return; const r = row(n, c.chapter); r.theory = true; qmap[c.id] = r;
+    const n = chNum(c.id), r = n != null ? row(n, n, c.chapter) : row('q:' + c.id, 800, c.chapter); r.theory = true; qmap[c.id] = r;
   });
-  (window._pxList || []).forEach(p => { const c = chOf(p), r = row(c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
+  (window._pxList || []).forEach(p => { const c = chOf(p), r = row(c.n, c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
   let unrated = 0;
   Object.values(mySubs).filter(attempted).forEach(x => {
-    let r = pk[x.practicalKey]; if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.label); r.asg++; }
+    let r = pk[x.practicalKey]; if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.n, c.label); r.asg++; }
     if (x.rating != null){ r.done++; r.obt += Number(x.rating); } else unrated++;
   });
-  quizRows.forEach(q => { const r = qmap[q.cid]; if (r) r.th = Math.max(r.th == null ? 0 : r.th, +q.bestPct); });
-  const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n), tR = list.filter(r => r.theory);
+  // every quiz the student has attempted (same list as "My scores") counts
+  quizRows.forEach(q => {
+    const id = q.cid || ''; if (!id || /mock/i.test(id)) return;
+    let r = qmap[id];
+    if (!r){ const n = chNum(id), m = meta(id), l = m ? m.chapter : q.chapter; r = n != null ? row(n, n, l) : row('q:' + id, 800, l); r.theory = true; qmap[id] = r; }
+    r.th = Math.max(r.th == null ? 0 : r.th, +q.bestPct);
+  });
+  const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n || a.label.localeCompare(b.label)), tR = list.filter(r => r.theory);
   const asg = list.reduce((a, r) => a + r.asg, 0), done = list.reduce((a, r) => a + r.done, 0), obt = list.reduce((a, r) => a + r.obt, 0);
-  const thP = tR.length ? tR.reduce((a, r) => a + (r.th || 0), 0) / tR.length : null, prP = asg ? obt / (asg * 10) * 100 : null;
-  let wT = WT, wP = 100 - WT; if (thP == null){ wT = 0; wP = 100; } if (prP == null){ wP = 0; wT = 100; }
-  if (thP == null && prP == null) return '<div class="empty-note">Marksheet will appear once chapters and practicals are added for your course.</div>';
-  const fin = (thP || 0) * wT / 100 + (prP || 0) * wP / 100, missT = tR.filter(r => r.th == null).length, missP = asg - done;
-  const pass = (thP == null || thP >= PASS) && (prP == null || prP >= PASS), prov = missT || missP || unrated;
-  const body = list.map(r => {
+  const thPct = tR.length ? tR.reduce((a, r) => a + (r.th || 0), 0) / tR.length : null, prPct = asg ? obt / (asg * 10) * 100 : null;
+  let wT = WT, wP = 100 - WT; if (thPct == null){ wT = 0; wP = 100; } if (prPct == null){ wP = 0; wT = 100; }
+  const fin = (thPct == null && prPct == null) ? null : (thPct || 0) * wT / 100 + (prPct || 0) * wP / 100;
+  return { C: { t: WT, pass: PASS }, list, thPct, prPct, wT, wP, fin, missT: tR.filter(r => r.th == null).length, missP: asg - done, unrated, asg, done, obt,
+    pass: (thPct == null || thPct >= PASS) && (prPct == null || prPct >= PASS) };
+}
+function msSheet(m, isFinal){
+  if (m.fin == null) return '<div class="empty-note">Marksheet will appear once chapters and practicals are added for your course.</div>';
+  const PASS = m.C.pass;
+  const body = m.list.map(r => {
     const pp = r.asg ? r.obt / (r.asg * 10) * 100 : null;
-    const wt = r.theory && r.asg ? (r.th || 0) * wT / 100 + pp * wP / 100 : r.theory ? r.th || 0 : pp;
+    const wt = r.theory && r.asg ? (r.th || 0) * m.wT / 100 + pp * m.wP / 100 : r.theory ? r.th || 0 : pp;
     return `<tr><td data-label="Chapter"><b>${pxEsc(r.label)}</b></td><td data-label="Theory (best quiz)">${r.theory ? (r.th == null ? 'Not attempted' : msF(r.th) + '%') : '—'}</td><td data-label="Practicals done">${r.asg ? r.done + '/' + r.asg : '—'}</td><td data-label="Practical marks">${r.asg ? msF(r.obt) + '/' + r.asg * 10 : '—'}</td><td data-label="Chapter total"><b>${wt == null ? '—' : msF(wt) + '%'}</b></td></tr>`;
   }).join('');
-  const comp = (n, mx, ob, ok) => mx ? `<tr><td data-label="Component">${n}</td><td data-label="Max marks">${msF(mx)}</td><td data-label="Pass marks">${msF(mx * PASS / 100)}</td><td data-label="Obtained"><b>${msF(ob)}</b></td><td data-label="Result">${ok ? 'Pass' : 'Fail'}</td></tr>` : '';
-  const notes = [missT && missT + ' chapter quiz(zes) not attempted', missP && missP + ' practical(s) not submitted or rated yet'].filter(Boolean);
+  const comp = (n, mx, ob, ok) => mx ? `<tr><td data-label="Component">${n}</td><td data-label="Max marks">${msF(mx)}</td>${isFinal ? `<td data-label="Pass marks">${msF(mx * PASS / 100)}</td>` : ''}<td data-label="Obtained"><b>${msF(ob)}</b></td>${isFinal ? `<td data-label="Result">${ok ? 'Pass' : 'Fail'}</td>` : ''}</tr>` : '';
+  const notes = [m.missT && m.missT + ' chapter quiz(zes) not attempted', m.missP && m.missP + ' practical(s) not submitted or rated yet'].filter(Boolean);
   return `<div class="quiz-table-wrap"><table class="stack"><thead><tr><th>Chapter</th><th>Theory (best quiz)</th><th>Practicals done</th><th>Practical marks</th><th>Chapter total</th></tr></thead><tbody>${body}</tbody></table></div>` +
-    `<div class="quiz-table-wrap" style="margin-top:14px"><table class="stack"><thead><tr><th>Component</th><th>Max marks</th><th>Pass marks</th><th>Obtained</th><th>Result</th></tr></thead><tbody>` +
-    comp('Theory', wT, (thP || 0) * wT / 100, thP >= PASS) + comp('Practical', wP, (prP || 0) * wP / 100, prP >= PASS) +
-    `<tr class="grp"><td data-label="Component">Grand total</td><td data-label="Max marks">100</td><td data-label="Pass marks">${PASS}</td><td data-label="Obtained">${msF(fin)}</td><td data-label="Result">${prov ? 'Provisional' : pass ? 'Pass' : 'Fail'}</td></tr></tbody></table></div>` +
-    `<div class="ms-res ${pass ? 'ok' : 'bad'}"><div><span>Percentage</span><b>${msF(fin)}%</b></div><div><span>Grade</span><b>${pass ? msGrade(fin) : 'F (Fail)'}</b></div><div><span>Division</span><b>${pass ? msDiv(fin) : '—'}</b></div></div>` +
-    (prov ? `<p class="sub">Provisional: ${pxEsc(notes.join('; '))}${unrated ? (notes.length ? '; ' : '') + unrated + ' submission(s) awaiting rating' : ''}. Pending items are counted as 0 for now.</p>` : '') +
-    `<p class="sub">Theory is your best quiz score in each chapter; practicals are marked out of 10. Weightage: 50% theory, 50% practical; pass mark ${PASS}% in each.</p>`;
+    `<div class="quiz-table-wrap" style="margin-top:14px"><table class="stack"><thead><tr><th>Component</th><th>Max marks</th>${isFinal ? '<th>Pass marks</th>' : ''}<th>Obtained</th>${isFinal ? '<th>Result</th>' : ''}</tr></thead><tbody>` +
+    comp('Theory', m.wT, (m.thPct || 0) * m.wT / 100, m.thPct >= PASS) + comp('Practical', m.wP, (m.prPct || 0) * m.wP / 100, m.prPct >= PASS) +
+    `<tr class="grp"><td data-label="Component">Total</td><td data-label="Max marks">100</td>${isFinal ? `<td data-label="Pass marks">${PASS}</td>` : ''}<td data-label="Obtained">${msF(m.fin)}</td>${isFinal ? `<td data-label="Result">${m.pass ? 'Pass' : 'Fail'}</td>` : ''}</tr></tbody></table></div>` +
+    (isFinal
+      ? `<div class="ms-res ${m.pass ? 'ok' : 'bad'}"><div><span>Percentage</span><b>${msF(m.fin)}%</b></div><div><span>Grade</span><b>${m.pass ? msGrade(m.fin) : 'F (Fail)'}</b></div><div><span>Division</span><b>${m.pass ? msDiv(m.fin, PASS) : '—'}</b></div></div>`
+      : `<p class="sub" style="margin-top:12px"><b>Result pending.</b> Your marks are updated automatically as you attempt quizzes and your practicals get rated. Pass/fail, grade and division will appear once the institute finalizes your marksheet.${notes.length || m.unrated ? ' Right now: ' + pxEsc(notes.concat(m.unrated ? [m.unrated + ' submission(s) awaiting rating'] : []).join('; ')) + '.' : ''}</p>`);
 }
 function renderMarksheet(){
   const el = document.getElementById('msBody'); if (!el) return;
-  el.innerHTML = qLoaded && window._pxList ? msSheet() : '<div class="empty-note">Preparing your marksheet…</div>';
+  const F = student.marksheetFinal;
+  document.getElementById('msPrint').hidden = !F;
+  if (F){ el.innerHTML = `<p class="sub" style="margin-bottom:10px">Final marksheet issued on ${pxEsc(new Date(F.at).toLocaleDateString('en-IN'))}.</p>` + msSheet(F, true); return; }
+  el.innerHTML = qLoaded && window._pxList ? msSheet(msCompute(), false) : '<div class="empty-note">Preparing your marksheet…</div>';
 }
 document.getElementById('msPrint').addEventListener('click', () => {
+  const F = student.marksheetFinal; if (!F) return;
   const w = window.open('', '_blank'); if (!w) return;
-  w.document.write(`<!doctype html><title>Marksheet - ${pxEsc(student.name)}</title><style>body{font:14px Arial,sans-serif;margin:28px;color:#111}h1{text-align:center;margin:0;font-size:22px}h2{text-align:center;margin:4px 0 16px;font-size:15px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px}.ms-res span{display:block;font-size:12px}.sub{font-size:12px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}</style><h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${pxEsc(student.name)}</b></div><div>Student ID: <b>${pxEsc(student.studentId)}</b></div><div>Course: <b>${pxEsc(student.course)}</b></div><div>Batch: ${pxEsc(student.batch || '—')}</div></div>` + msSheet() + '<p style="margin-top:60px;text-align:right">Director</p>');
+  w.document.write(`<!doctype html><title>Marksheet - ${pxEsc(student.name)}</title><style>body{font:14px Arial,sans-serif;margin:28px;color:#111}h1{text-align:center;margin:0;font-size:22px}h2{text-align:center;margin:4px 0 16px;font-size:15px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px}.ms-res span{display:block;font-size:12px}.sub{font-size:12px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}</style><h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${pxEsc(student.name)}</b></div><div>Student ID: <b>${pxEsc(student.studentId)}</b></div><div>Course: <b>${pxEsc(student.course)}</b></div><div>Batch: ${pxEsc(student.batch || '—')}</div></div>` + msSheet(F, true) + '<p style="margin-top:60px;text-align:right">Director</p>');
   w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
 });
 

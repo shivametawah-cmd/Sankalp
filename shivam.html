@@ -617,6 +617,8 @@
   .ms-res{display:flex; gap:28px; flex-wrap:wrap; border-radius:10px; padding:12px 16px; margin:12px 0;}
   .ms-res.ok{background:#e4f5ec;} .ms-res.bad{background:#fdebe8;} .ms-res span{display:block; font-size:.8rem; color:var(--ink-soft);} .ms-res b{font-size:1.1rem;}
   .ms-note{font-size:.84rem; color:var(--ink-soft);} .ms-cfg{font-size:.86rem; color:var(--ink-soft);} .ms-cfg input{width:62px; padding:4px 6px; border:1px solid var(--line); border-radius:6px;}
+  .ms-banner{background:#fff4d6; border-radius:8px; padding:9px 12px; font-size:.86rem; margin-bottom:10px;} .ms-banner.fin{background:#e4f5ec;}
+  .ms-actions{margin-top:12px;}
 </style>
 </head>
 <body>
@@ -2521,12 +2523,14 @@
   }
   const grade = p => p >= 90 ? 'O (Outstanding)' : p >= 80 ? 'A+ (Excellent)' : p >= 70 ? 'A (Very Good)' : p >= 60 ? 'B+ (Good)' : p >= 50 ? 'B (Above Average)' : p >= 40 ? 'C (Satisfactory)' : 'F (Fail)';
   const division = (p, pass) => p >= 75 ? 'Distinction' : p >= 60 ? 'First Division' : p >= 50 ? 'Second Division' : p >= pass ? 'Pass Class' : '—';
+  const lbl = id => { const m = (window.STATIC_CHAPTERS || []).find(c => c.id === id); if (m && m.chapter) return m.chapter; try { return chapterLabel(id); } catch(e){ return id; } };
+  const isMe = (x, s) => x.studentId && s.studentId ? low(x.studentId) === low(s.studentId) : low(x.name) === low(s.name);
 
   let subs = [], subsP = null, scores = [], cur = null, last = null;
   function getSubs(){
     if (!subsP) subsP = new Promise(res => {
       let first = true;
-      try { window.pxListen(l => { subs = l; if (first){ first = false; res(); } else if (cur && !$('sdMarks').hidden) show(); }, () => res()); } catch(e){ res(); }
+      try { window.pxListen(l => { subs = l; if (first){ first = false; res(); } else if (cur && !$('sdMarks').hidden && !cur.marksheetFinal) show(); }, () => res()); } catch(e){ res(); }
     });
     return subsP;
   }
@@ -2534,82 +2538,104 @@
   function compute(s){
     const C = cfg(), course = low(s.course), same = x => low(x.course) === course;
     const rows = new Map(), qmap = {}, pk = {};
-    const row = (n, label) => {
-      if (!rows.has(n)) rows.set(n, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
-      const r = rows.get(n); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
+    const row = (key, n, label) => {
+      if (!rows.has(key)) rows.set(key, { n, label: label || '', theory: false, th: null, asg: 0, done: 0, obt: 0 });
+      const r = rows.get(key); if (label && (!r.label || /^(Chapter \d+|General practicals)$/.test(r.label))) r.label = label; return r;
     };
     (window.STATIC_CHAPTERS || []).filter(same).filter(c => !/mock/i.test(c.id || '')).forEach(c => {
-      const n = chNum(c.id); if (n == null) return;
-      const r = row(n, c.chapter); r.theory = true; qmap[c.id] = r;
+      const n = chNum(c.id); const r = n != null ? row(n, n, c.chapter) : row('q:' + c.id, 800, c.chapter); r.theory = true; qmap[c.id] = r;
     });
-    (window.STATIC_PRACTICALS || []).filter(same).forEach(p => { const c = chOf(p), r = row(c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
+    (window.STATIC_PRACTICALS || []).filter(same).forEach(p => { const c = chOf(p), r = row(c.n, c.n, c.label); r.asg++; pk[pxKey(p.file)] = r; });
     let unrated = 0;
-    subs.filter(x => (x.studentId ? x.studentId === s.studentId : low(x.name) === low(s.name)) && (x.status !== 'uploading' || x.parts)).forEach(x => {
+    subs.filter(x => isMe(x, s) && (x.status !== 'uploading' || x.parts)).forEach(x => {
       let r = pk[x.practicalKey];
-      if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.label); r.asg++; }
+      if (!r){ const c = chOf({ title: x.practical }); r = row(c.n, c.n, c.label); r.asg++; }
       if (x.rating != null){ r.done++; r.obt += Number(x.rating); } else unrated++;
     });
-    scores.filter(a => a.studentId ? a.studentId === s.studentId : low(a.name) === low(s.name)).forEach(a => {
-      const r = qmap[a.chapterId]; if (r && a.pct != null) r.th = Math.max(r.th == null ? 0 : r.th, +a.pct);
+    // every quiz the student has actually attempted counts, even if the chapter is not in the course list
+    scores.filter(a => isMe(a, s)).forEach(a => {
+      const id = a.chapterId || ''; if (!id || /mock/i.test(id) || a.pct == null) return;
+      let r = qmap[id];
+      if (!r){ const n = chNum(id); r = n != null ? row(n, n, lbl(id)) : row('q:' + id, 800, lbl(id)); r.theory = true; qmap[id] = r; }
+      r.th = Math.max(r.th == null ? 0 : r.th, +a.pct);
     });
-    const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n);
+    const list = [...rows.values()].filter(r => r.theory || r.asg).sort((a, b) => a.n - b.n || a.label.localeCompare(b.label));
     const tRows = list.filter(r => r.theory), asg = list.reduce((a, r) => a + r.asg, 0), done = list.reduce((a, r) => a + r.done, 0), obt = list.reduce((a, r) => a + r.obt, 0);
     const thPct = tRows.length ? tRows.reduce((a, r) => a + (r.th || 0), 0) / tRows.length : null;
     const prPct = asg ? obt / (asg * 10) * 100 : null;
-    let wT = C.t, wP = 100 - C.t; if (thPct == null) { wT = 0; wP = 100; } if (prPct == null) { wP = 0; wT = 100; }
+    let wT = C.t, wP = 100 - C.t; if (thPct == null){ wT = 0; wP = 100; } if (prPct == null){ wP = 0; wT = 100; }
     const fin = (thPct == null && prPct == null) ? null : (thPct || 0) * wT / 100 + (prPct || 0) * wP / 100;
-    const missT = tRows.filter(r => r.th == null).length, missP = asg - done;
     const pass = (thPct == null || thPct >= C.pass) && (prPct == null || prPct >= C.pass);
-    return { C, list, thPct, prPct, wT, wP, fin, missT, missP, unrated, pass, asg, done, obt, tN: tRows.length };
+    return { C, list, thPct, prPct, wT, wP, fin, missT: tRows.filter(r => r.th == null).length, missP: asg - done, unrated, pass, asg, done, obt };
   }
 
-  function sheetHTML(m){
-    if (m.fin == null) return '<div class="empty-row" style="padding:22px;text-align:center;color:var(--ink-soft)">Is student ke course ke liye abhi koi chapter ya practical nahi mila.</div>';
+  function sheetHTML(m, isFinal){
+    if (m.fin == null) return '<div style="padding:22px;text-align:center;color:var(--ink-soft)">Is student ke course ke liye abhi koi chapter ya practical nahi mila.</div>';
     const rowsH = m.list.map(r => {
       const pp = r.asg ? r.obt / (r.asg * 10) * 100 : null;
-      const parts = []; if (r.theory) parts.push((r.th || 0) * m.wT / 100); if (r.asg) parts.push((pp || 0) * m.wP / 100);
       const wt = r.theory && r.asg ? (r.th || 0) * m.wT / 100 + pp * m.wP / 100 : r.theory ? r.th || 0 : pp;
       return `<tr><td>${E(r.label)}</td><td>${r.theory ? (r.th == null ? '<i class="ms-na">Not attempted</i>' : f1(r.th) + '%') : '—'}</td>` +
         `<td>${r.asg ? r.done + '/' + r.asg : '—'}</td><td>${r.asg ? f1(r.obt) + '/' + r.asg * 10 : '—'}</td><td>${pp == null ? '—' : f1(pp) + '%'}</td><td><b>${wt == null ? '—' : f1(wt) + '%'}</b></td></tr>`;
     }).join('');
-    const tM = m.thPct == null ? null : m.thPct * m.wT / 100, pM = m.prPct == null ? null : m.prPct * m.wP / 100, pm = x => f1(x * m.C.pass / 100);
-    const comp = (name, mx, pct, ob, ok) => mx ? `<tr><td>${name}</td><td>${f1(mx)}</td><td>${pm(mx)}</td><td><b>${f1(ob)}</b></td><td><span class="pill ${ok ? 'pill-paid' : 'pill-pending'}">${ok ? 'Pass' : 'Fail'}</span></td></tr>` : '';
-    const prov = m.missT || m.missP || m.unrated;
+    const tM = (m.thPct || 0) * m.wT / 100, pM = (m.prPct || 0) * m.wP / 100, pm = x => f1(x * m.C.pass / 100);
+    const comp = (name, mx, ob, ok) => mx ? `<tr><td>${name}</td><td>${f1(mx)}</td><td>${pm(mx)}</td><td><b>${f1(ob)}</b></td><td><span class="pill ${ok ? 'pill-paid' : 'pill-pending'}">${ok ? 'Pass' : 'Fail'}</span></td></tr>` : '';
     const notes = [m.missT && m.missT + ' chapter ka quiz abhi attempt nahi hua', m.missP && m.missP + ' practical submit/rate hona baaki hai'].filter(Boolean);
     return `<div class="ms-wrap"><table class="ms-t"><thead><tr><th>Chapter</th><th>Theory (best quiz)</th><th>Practicals done</th><th>Practical marks</th><th>Practical %</th><th>Chapter total</th></tr></thead><tbody>${rowsH}</tbody></table></div>` +
-      `<div class="ms-wrap"><table class="ms-t ms-sum"><thead><tr><th>Component</th><th>Max marks</th><th>Pass marks</th><th>Obtained</th><th>Result</th></tr></thead><tbody>` +
-      comp('Theory', m.wT, m.thPct, tM || 0, m.thPct >= m.C.pass) + comp('Practical', m.wP, m.prPct, pM || 0, m.prPct >= m.C.pass) +
-      `<tr class="ms-total"><td>Grand total</td><td>100</td><td>${f1(m.C.pass)}</td><td>${f1(m.fin)}</td><td>${prov ? 'Provisional' : (m.pass ? 'Pass' : 'Fail')}</td></tr></tbody></table></div>` +
+      `<div class="ms-wrap"><table class="ms-t"><thead><tr><th>Component</th><th>Max marks</th><th>Pass marks</th><th>Obtained</th><th>Result</th></tr></thead><tbody>` +
+      comp('Theory', m.wT, tM, m.thPct >= m.C.pass) + comp('Practical', m.wP, pM, m.prPct >= m.C.pass) +
+      `<tr class="ms-total"><td>Grand total</td><td>100</td><td>${f1(m.C.pass)}</td><td>${f1(m.fin)}</td><td>${m.pass ? 'Pass' : 'Fail'}</td></tr></tbody></table></div>` +
       `<div class="ms-res ${m.pass ? 'ok' : 'bad'}"><div><span>Percentage</span><b>${f1(m.fin)}%</b></div><div><span>Grade</span><b>${m.pass ? grade(m.fin) : 'F (Fail)'}</b></div><div><span>Division</span><b>${m.pass ? division(m.fin, m.C.pass) : '—'}</b></div></div>` +
-      (prov ? `<p class="ms-note">Provisional result: ${E(notes.concat(m.unrated ? [m.unrated + ' submission rating ka intezaar kar rahi hai'] : []).join('; '))}. Baaki chapters/practicals ke 0 maane gaye hain.</p>` : '');
+      (!isFinal && (notes.length || m.unrated) ? `<p class="ms-note">Abhi ke hisaab se: ${E(notes.concat(m.unrated ? [m.unrated + ' submission rating ka intezaar kar rahi hai'] : []).join('; '))}. Baaki sab 0 maana gaya hai.</p>` : '');
   }
 
   async function show(){
-    const s = window._sdStudent; if (!s) return; cur = s; const box = $('sdMarks');
-    const C = cfg();
+    const s = window._sdStudent; if (!s) return; cur = s; const box = $('sdMarks'), F = s.marksheetFinal, admin = window.ROLE !== 'teacher';
+    $('sdPrint').hidden = !F;
     box.innerHTML = '<p class="sub" style="padding:18px 0">Marksheet ban rahi hai…</p>';
-    await getSubs();
-    const q = window.fetchAllQuizScores ? await window.fetchAllQuizScores() : null; scores = q || [];
+    let q = null;
+    if (!F){ await getSubs(); q = window.fetchAllQuizScores ? await window.fetchAllQuizScores() : null; scores = q || []; }
     if (cur !== s) return;
-    last = compute(s);
-    box.innerHTML = `<div class="ms-cfg">Theory <input type="number" id="msT" min="10" max="90" value="${C.t}"> : Practical <b id="msP">${100 - C.t}</b> &nbsp; Pass % (har component mein) <input type="number" id="msPass" min="1" max="80" value="${C.pass}"></div>` +
-      (q === null ? '<p class="ms-note">Quiz scores load nahi hue, theory 0 dikh sakti hai.</p>' : '') + sheetHTML(last);
-    const upd = () => { localStorage.setItem('msCfg', JSON.stringify({ t: +$('msT').value, pass: +$('msPass').value })); show(); };
-    $('msT').onchange = $('msPass').onchange = upd;
+    last = F || compute(s);
+    const C = last.C;
+    box.innerHTML = (F
+      ? `<div class="ms-banner fin">Final marksheet — ${E(new Date(F.at).toLocaleDateString('en-IN'))}${F.by ? ' (' + E(F.by) + ')' : ''}. Student ko result, grade aur division dikh raha hai.</div>`
+      : `<div class="ms-banner">Draft — student ko abhi sirf marks dikh rahe hain. Pass/Fail, grade aur division tabhi dikhenge jab aap <b>Finalize</b> karenge.</div>` +
+        `<div class="ms-cfg">Theory <input type="number" id="msT" min="10" max="90" value="${C.t}"> : Practical <b>${100 - C.t}</b> &nbsp; Pass % (har component mein) <input type="number" id="msPass" min="1" max="80" value="${C.pass}"></div>` +
+        (q === null ? '<p class="ms-note">Quiz scores load nahi hue, theory 0 dikh sakti hai.</p>' : '')) +
+      sheetHTML(last, !!F) +
+      (admin ? `<div class="ms-actions"><button class="btn-teal" id="msFinal">${F ? 'Reopen as draft' : 'Finalize marksheet'}</button></div>` : '');
+    if (!F){
+      const upd = () => { localStorage.setItem('msCfg', JSON.stringify({ t: +$('msT').value, pass: +$('msPass').value })); show(); };
+      $('msT').onchange = $('msPass').onchange = upd;
+    }
+    const fb = $('msFinal');
+    if (fb) fb.onclick = async () => {
+      if (!window.fsUpdateStudent) return;
+      if (F){ if (!confirm('Marksheet ko draft mein wapas karein? Student se result, grade aur division hat jayenge.')) return; }
+      else {
+        const miss = [last.missT && last.missT + ' chapter ka quiz baaki', last.missP && last.missP + ' practical baaki'].filter(Boolean).join(', ');
+        if (!confirm('Marksheet finalize karein? Student ko Pass/Fail, grade aur division dikhne lagega.' + (miss ? '\n\nDhyan dein: ' + miss + ' (ye 0 ginte jayenge).' : ''))) return;
+      }
+      fb.disabled = true;
+      try {
+        const data = F ? null : Object.assign(JSON.parse(JSON.stringify(last)), { at: new Date().toISOString(), by: (window.ME && window.ME.name) || 'Admin' });
+        await window.fsUpdateStudent(s.uid, { marksheetFinal: data }); s.marksheetFinal = data; show();
+      } catch(e){ console.error(e); alert('Save nahi hua. Dobara try karein.'); fb.disabled = false; }
+    };
   }
 
   window.sdTab = t => {
     document.querySelectorAll('#sdTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-    $('sdBody').hidden = t !== 'p'; $('sdMarks').hidden = t !== 'm'; $('sdPrint').hidden = t !== 'm';
+    $('sdBody').hidden = t !== 'p'; $('sdMarks').hidden = t !== 'm'; if (t !== 'm') $('sdPrint').hidden = true;
     if (t === 'm') show();
   };
   $('sdTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sdTab(b.dataset.t); });
   $('sdPrint').onclick = () => {
-    const s = cur; if (!s || !last) return;
+    const s = cur; if (!s || !s.marksheetFinal) return;
     const w = window.open('', '_blank'); if (!w) return;
-    w.document.write(`<!doctype html><title>Marksheet - ${E(s.name)}</title><style>body{font:14px Arial,sans-serif;color:#111;margin:28px}h1{margin:0;font-size:22px;text-align:center}h2{text-align:center;margin:4px 0 16px;font-size:15px;font-weight:600}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-total td{font-weight:700;background:#f4f4f4}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px;margin:12px 0}.ms-res span{display:block;font-size:12px}.ms-res b{font-size:16px}.ms-note{font-size:12px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:8px}.sg{display:flex;justify-content:space-between;margin-top:70px}</style>` +
-      `<h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${E(s.name)}</b></div><div>Student ID: <b>${E(s.studentId)}</b></div><div>Father's name: ${E(s.fatherName || '—')}</div><div>Course: <b>${E(s.course)}</b></div><div>Batch: ${E(s.batch || '—')}</div><div>Date: ${new Date().toLocaleDateString('en-IN')}</div></div>` +
-      sheetHTML(last) + '<div class="sg"><span>Class teacher</span><span>Director</span></div>');
+    w.document.write(`<!doctype html><title>Marksheet - ${E(s.name)}</title><style>body{font:14px Arial,sans-serif;color:#111;margin:28px}h1{margin:0;font-size:22px;text-align:center}h2{text-align:center;margin:4px 0 16px;font-size:15px;font-weight:600}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #444;padding:6px 8px;text-align:left}th{background:#eee}.ms-total td{font-weight:700;background:#f4f4f4}.ms-res{display:flex;gap:30px;border:2px solid #111;padding:10px 14px;margin:12px 0}.ms-res span{display:block;font-size:12px}.ms-res b{font-size:16px}.d{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:8px}.sg{display:flex;justify-content:space-between;margin-top:70px}</style>` +
+      `<h1>Sankalp Computer Classes</h1><h2>Statement of Marks</h2><div class="d"><div>Name: <b>${E(s.name)}</b></div><div>Student ID: <b>${E(s.studentId)}</b></div><div>Father's name: ${E(s.fatherName || '—')}</div><div>Course: <b>${E(s.course)}</b></div><div>Batch: ${E(s.batch || '—')}</div><div>Date: ${E(new Date(s.marksheetFinal.at).toLocaleDateString('en-IN'))}</div></div>` +
+      sheetHTML(s.marksheetFinal, true) + '<div class="sg"><span>Class teacher</span><span>Director</span></div>');
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
   };
 })();
