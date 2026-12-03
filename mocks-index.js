@@ -53,16 +53,14 @@ window.STATIC_MOCKS = [
     questionCount: 100,
     duration: 90,
     url: 'ccc-mock-test-2.html'
+  },
+  {
+     id: 'ccc-mock3',
+     course: 'CCC',
+     chapter: 'CCC Mock Test 3: Full Length (NIELIT Pattern)',
+     chapterHi: 'CCC मॉक टेस्ट 3: ...',
+     questionCount: 100,
+     duration: 90,
+     url: 'ccc-mock-test-3.html'
   }
-
-  // 👇 Naya mock yahan add karo (upar wale block ke baad comma lagakar):
-  // ,{
-  //   id: 'ccc-mock3',
-  //   course: 'CCC',
-  //   chapter: 'CCC Mock Test 3: Full Length (NIELIT Pattern)',
-  //   chapterHi: 'CCC मॉक टेस्ट 3: ...',
-  //   questionCount: 100,
-  //   duration: 90,
-  //   url: 'ccc-mock-test-3.html'
-  // }
 ];
