@@ -332,6 +332,125 @@
   .faq-list p{margin-top:8px; color:var(--ink-soft); font-size:.95rem;}
   .foot-links{display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center; padding:14px 24px 0; font-size:.83rem;}
   .foot-addr{text-align:center; font-size:.8rem; color:#aab0c0; padding:8px 24px 0;}
+
+  /* ========== CCC DECEMBER 2026 EXAM SECTION ========== */
+  .ccc-alert-banner{
+    background:linear-gradient(135deg,#ff6b35 0%,#d99a1f 50%,#ff6b35 100%);
+    background-size:200% 200%;
+    animation:gradientShift 4s ease infinite;
+    color:#fff; text-align:center; padding:14px 24px;
+    font-weight:700; font-size:1rem; letter-spacing:.01em;
+    position:relative; overflow:hidden;
+  }
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .ccc-alert-banner::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.05) 10px,rgba(255,255,255,0.05) 20px);
+  }
+  .ccc-alert-banner span{position:relative; z-index:1;}
+  .ccc-alert-banner a{color:#fff; text-decoration:underline; font-weight:800;}
+
+  .ccc-exam-section{
+    background:linear-gradient(160deg,#0f1a30 0%,#1a2d50 60%,#0f2820 100%);
+    color:#f3f1ea; padding:64px 0;
+    border-top:3px solid var(--gold); border-bottom:3px solid var(--gold);
+    position:relative; overflow:hidden;
+  }
+  .ccc-exam-section::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(600px 350px at 90% 20%,rgba(217,154,31,0.18),transparent 60%),
+      radial-gradient(500px 280px at 10% 80%,rgba(15,111,108,0.2),transparent 60%);
+    pointer-events:none;
+  }
+  .ccc-exam-section .wrap{position:relative; z-index:1;}
+  .ccc-exam-section .section-tag{color:#e8c877;}
+  .ccc-exam-section h2{color:#fff; font-size:clamp(1.7rem,3.5vw,2.3rem);}
+  .ccc-exam-section h2 span{color:var(--gold);}
+
+  .ccc-urgent-strip{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:rgba(217,154,31,0.15); border:1.5px solid rgba(217,154,31,0.5);
+    border-radius:10px; padding:14px 20px; margin-bottom:36px;
+    color:#fce9a0; font-weight:600; font-size:.95rem;
+  }
+  .ccc-urgent-strip svg{flex-shrink:0; color:var(--gold);}
+
+  .ccc-info-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:36px;}
+  @media(max-width:880px){.ccc-info-grid{grid-template-columns:1fr;}}
+
+  .ccc-info-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+    border-radius:14px; padding:22px; backdrop-filter:blur(4px);
+  }
+  .ccc-info-card .card-label{
+    font-family:var(--mono); font-size:.7rem; font-weight:700; color:#e8c877;
+    letter-spacing:.05em; text-transform:uppercase; margin-bottom:12px; display:block;
+  }
+  .ccc-info-card h3{color:#fff; font-size:1rem; margin-bottom:10px;}
+  .ccc-info-card ul{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .ccc-info-card ul li{
+    display:flex; align-items:flex-start; gap:9px;
+    font-size:.9rem; color:#dfe2ea; line-height:1.45;
+  }
+  .ccc-info-card ul li::before{
+    content:"✓"; color:var(--gold); font-weight:800; flex-shrink:0;
+    margin-top:1px;
+  }
+  .ccc-info-card ul li.warn::before{content:"⚠"; color:#ff9966;}
+  .ccc-info-card ul li strong{color:#fff;}
+
+  .ccc-links-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:36px;}
+  .ccc-link-btn{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:16px 20px; border-radius:12px; text-decoration:none;
+    font-weight:700; font-size:.95rem; border:1.5px solid;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .ccc-link-btn:hover{transform:translateY(-2px); box-shadow:0 8px 24px -8px rgba(0,0,0,0.5);}
+  .ccc-link-btn.primary{background:var(--gold); color:#241a02; border-color:var(--gold);}
+  .ccc-link-btn.primary:hover{background:#c88a10;}
+  .ccc-link-btn.secondary{background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.3);}
+  .ccc-link-btn.secondary:hover{background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.6);}
+  .ccc-link-btn.teal{background:var(--teal); color:#fff; border-color:var(--teal);}
+  .ccc-link-btn.teal:hover{background:var(--teal-dark);}
+  .ccc-link-btn .btn-icon{width:36px; height:36px; border-radius:8px; background:rgba(0,0,0,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .ccc-link-btn .btn-icon svg{width:20px; height:20px;}
+  .ccc-link-btn .btn-txt{flex:1;}
+  .ccc-link-btn .btn-txt small{display:block; font-size:.75rem; font-weight:500; opacity:.75; margin-top:1px;}
+
+  .ccc-exam-pattern{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+    border-radius:14px; padding:24px; margin-bottom:36px;
+  }
+  .ccc-exam-pattern h3{color:#fff; margin-bottom:18px; font-size:1.1rem;}
+  .pattern-row{display:flex; gap:0; flex-wrap:wrap; border:1px solid rgba(255,255,255,0.14); border-radius:10px; overflow:hidden;}
+  .pattern-cell{flex:1; min-width:120px; padding:16px 18px; border-left:1px solid rgba(255,255,255,0.14); text-align:center;}
+  .pattern-cell:first-child{border-left:none;}
+  .pattern-cell b{display:block; font-family:"Space Grotesk"; font-size:1.6rem; color:var(--gold);}
+  .pattern-cell span{font-size:.78rem; color:#c9cdd8;}
+
+  .ccc-tips-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:640px){.ccc-tips-grid{grid-template-columns:1fr;}}
+  .ccc-tip{
+    display:flex; gap:12px; align-items:flex-start;
+    background:rgba(255,255,255,0.05); border-radius:10px; padding:14px 16px;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .ccc-tip-num{
+    width:28px; height:28px; border-radius:50%; background:var(--gold);
+    color:#241a02; font-weight:800; font-size:.8rem; display:flex;
+    align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .ccc-tip p{margin:0; font-size:.88rem; color:#dfe2ea; line-height:1.5;}
+  .ccc-tip p strong{color:#fff;}
+
+  .syllabus-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .syllabus-chip{
+    background:rgba(217,154,31,0.12); border:1px solid rgba(217,154,31,0.3);
+    color:#fce9a0; border-radius:999px; padding:5px 13px;
+    font-size:.8rem; font-weight:600; font-family:var(--mono);
+  }
 </style>
 </head>
 <body>
@@ -347,6 +466,7 @@
     </a>
     <nav class="primary-nav" id="primaryNav">
       <ul>
+        <li><a href="#ccc-exam-dec26" style="color:#d99a1f;">🔔 CCC Dec Exam</a></li>
         <li><a href="#courses">Courses</a></li>
         <li><a href="#why-us">Why us</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -416,6 +536,217 @@
         </div>
         <div class="carousel-dots" id="carouselDots"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== CCC DECEMBER 2026 EXAM ALERT BANNER ========== -->
+  <div class="ccc-alert-banner">
+    <span>🔔 CCC December 2026 Exam Notice — Admit Card Released! &nbsp;|&nbsp; <a href="https://student.nielit.gov.in" target="_blank" rel="noopener">Download at student.nielit.gov.in</a> &nbsp;|&nbsp; Exam Dates: December 2026 &nbsp;|&nbsp; <a href="#ccc-exam-dec26">See all details ↓</a></span>
+  </div>
+
+  <!-- ========== CCC DECEMBER 2026 EXAM SECTION ========== -->
+  <section class="ccc-exam-section" id="ccc-exam-dec26">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">nielit_ccc_december_2026</span>
+        <h2>CCC December 2026 Exam — <span>सब कुछ एक जगह</span></h2>
+        <p style="color:#c9cdd8;">Admit card is out. Important links, points to remember, exam pattern and last-minute tips — all here.</p>
+      </div>
+
+      <!-- Urgent strip -->
+      <div class="ccc-urgent-strip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>🟢 NIELIT CCC December 2026 Admit Card has been released (available from 28 November 2026). Download yours NOW from the official portal before the exam date.</span>
+      </div>
+
+      <!-- Important Official Links -->
+      <h3 style="color:#e8c877; font-family:var(--mono); font-size:.8rem; letter-spacing:.05em; margin-bottom:14px;">// IMPORTANT_OFFICIAL_LINKS</h3>
+      <div class="ccc-links-row">
+        <a class="ccc-link-btn primary" href="https://student.nielit.gov.in" target="_blank" rel="noopener">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          <span class="btn-txt">Download Admit Card<small>student.nielit.gov.in → Download Admit Card</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="ccc-link-btn secondary" href="https://www.nielit.gov.in" target="_blank" rel="noopener">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <span class="btn-txt">NIELIT Official Website<small>nielit.gov.in — Notifications &amp; Updates</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="ccc-link-btn secondary" href="https://student.nielit.gov.in" target="_blank" rel="noopener">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+          <span class="btn-txt">Apply / Check Registration<small>student.nielit.gov.in → Student Portal</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="ccc-link-btn secondary" href="https://student.nielit.gov.in" target="_blank" rel="noopener">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <span class="btn-txt">Check CCC Result<small>student.nielit.gov.in → Download Certificate/Result</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="ccc-link-btn teal" href="ccc-mock-test-1.html">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span class="btn-txt">CCC Mock Test — Free<small>Practice full 100-question NIELIT pattern test</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="ccc-link-btn teal" href="mcq-quiz.html">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="btn-txt">CCC MCQ Quiz — Free<small>Chapter-wise practice in Hindi + English</small></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <!-- How to Download Admit Card -->
+      <div class="ccc-exam-pattern" style="margin-bottom:24px;">
+        <h3>📥 Admit Card कैसे Download करें — Step by Step</h3>
+        <ol style="margin:0; padding:0 0 0 20px; display:grid; gap:8px; color:#dfe2ea; font-size:.93rem; line-height:1.6;">
+          <li>Go to <strong style="color:#e8c877;">student.nielit.gov.in</strong></li>
+          <li>Click on <strong style="color:#fff;">"Download Admit Card"</strong> section</li>
+          <li>Select course <strong style="color:#fff;">"CCC"</strong> and exam month <strong style="color:#fff;">"December 2026"</strong></li>
+          <li>Enter your <strong style="color:#fff;">Registration Number</strong> and <strong style="color:#fff;">Date of Birth</strong></li>
+          <li>Your Admit Card will appear — <strong style="color:#e8c877;">Download and Print</strong> it immediately</li>
+          <li>Check all details carefully — Name, DOB, Exam Centre, Date &amp; Time</li>
+        </ol>
+      </div>
+
+      <!-- 3-column info cards -->
+      <div class="ccc-info-grid">
+
+        <!-- Exam Pattern -->
+        <div class="ccc-info-card">
+          <span class="card-label">📋 Exam Pattern</span>
+          <h3>CCC Exam Format</h3>
+          <ul>
+            <li><strong>100 MCQ</strong> questions total</li>
+            <li><strong>90 minutes</strong> (1.5 hours) duration</li>
+            <li><strong>Online</strong> (CBT) mode</li>
+            <li><strong>1 mark</strong> per correct answer</li>
+            <li><strong>No negative marking</strong> — attempt all!</li>
+            <li><strong>50 marks</strong> minimum to pass (Grade D)</li>
+            <li>Bilingual — Hindi and English</li>
+          </ul>
+        </div>
+
+        <!-- Grading -->
+        <div class="ccc-info-card">
+          <span class="card-label">🏅 Grading System</span>
+          <h3>Pass Grades</h3>
+          <ul>
+            <li><strong>S — 85+</strong> (Outstanding)</li>
+            <li><strong>A — 75–84</strong> (Excellent)</li>
+            <li><strong>B — 65–74</strong> (Very Good)</li>
+            <li><strong>C — 55–64</strong> (Good)</li>
+            <li><strong>D — 50–54</strong> (Pass)</li>
+            <li class="warn"><strong>F — Below 50</strong> (Fail — reappear)</li>
+            <li>Certificate valid permanently</li>
+          </ul>
+        </div>
+
+        <!-- Eligibility & Fee -->
+        <div class="ccc-info-card">
+          <span class="card-label">📌 Eligibility &amp; Fee</span>
+          <h3>Who Can Apply</h3>
+          <ul>
+            <li>Min. <strong>10+2 (Intermediate)</strong> pass</li>
+            <li>No age limit</li>
+            <li>Exam fee: <strong>₹500</strong> (Gen/OBC)</li>
+            <li>Pay via Debit/Credit Card or Net Banking</li>
+            <li>Apply monthly at <strong>student.nielit.gov.in</strong></li>
+            <li>Certificate issued by <strong>NIELIT</strong> (Govt. of India)</li>
+            <li>Recognised for <strong>govt. job eligibility</strong></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Exam Pattern Numbers -->
+      <div class="ccc-exam-pattern">
+        <h3>🎯 CCC Exam — Numbers at a Glance</h3>
+        <div class="pattern-row">
+          <div class="pattern-cell"><b>100</b><span>Total Questions</span></div>
+          <div class="pattern-cell"><b>90</b><span>Minutes Duration</span></div>
+          <div class="pattern-cell"><b>50%</b><span>To Pass (Grade D)</span></div>
+          <div class="pattern-cell"><b>0</b><span>Negative Marking</span></div>
+          <div class="pattern-cell"><b>₹500</b><span>Exam Fee</span></div>
+          <div class="pattern-cell"><b>CBT</b><span>Online Mode</span></div>
+        </div>
+      </div>
+
+      <!-- Syllabus Topics -->
+      <div style="margin-bottom:36px;">
+        <h3 style="color:#fff; margin-bottom:4px; font-size:1.05rem;">📚 CCC Syllabus — Topics Covered</h3>
+        <p style="color:#c9cdd8; font-size:.88rem; margin:0 0 10px;">These topics appear in the NIELIT CCC exam. All are covered in our classes.</p>
+        <div class="syllabus-chips">
+          <span class="syllabus-chip">Introduction to Computer</span>
+          <span class="syllabus-chip">Operating System (Windows)</span>
+          <span class="syllabus-chip">Word Processing (LibreOffice Writer)</span>
+          <span class="syllabus-chip">Spreadsheet (LibreOffice Calc)</span>
+          <span class="syllabus-chip">Presentation (LibreOffice Impress)</span>
+          <span class="syllabus-chip">Introduction to Internet</span>
+          <span class="syllabus-chip">WWW &amp; Web Browsers</span>
+          <span class="syllabus-chip">Communication (Email / Chat)</span>
+          <span class="syllabus-chip">Digital Financial Tools</span>
+          <span class="syllabus-chip">DigiLocker &amp; e-Governance</span>
+          <span class="syllabus-chip">Cyber Security</span>
+          <span class="syllabus-chip">Future Skills &amp; AI Overview</span>
+        </div>
+      </div>
+
+      <!-- Points to Remember -->
+      <h3 style="color:#e8c877; font-family:var(--mono); font-size:.8rem; letter-spacing:.05em; margin-bottom:14px;">// IMPORTANT_POINTS_TO_REMEMBER</h3>
+      <div class="ccc-tips-grid">
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">1</span>
+          <p><strong>Admit Card अनिवार्य है।</strong> Exam hall में बिना Admit Card के entry नहीं मिलेगी। एक से अधिक printout रखें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">2</span>
+          <p><strong>Photo ID साथ लायें।</strong> Aadhar Card, Voter ID या कोई भी Government Photo ID original form में ज़रूरी है।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">3</span>
+          <p><strong>Exam Centre पहले से जानें।</strong> Admit Card पर दिए address को एक दिन पहले Google Maps से check करें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">4</span>
+          <p><strong>30 मिनट पहले पहुँचें।</strong> Late entry allowed नहीं है। Exam time से कम से कम 30 min पहले centre पर पहुँचें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">5</span>
+          <p><strong>No negative marking — सभी questions attempt करें।</strong> गलत answer पर कोई marks नहीं कटते। कोई भी question खाली न छोड़ें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">6</span>
+          <p><strong>Mobile phone बाहर रखें।</strong> Exam hall में mobile, smartwatch या electronic device ले जाना strictly prohibited है।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">7</span>
+          <p><strong>Admit Card details verify करें।</strong> Download करते ही Name, DOB, Registration No. और Exam Centre ध्यान से check करें। कोई गलती हो तो NIELIT को तुरंत contact करें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">8</span>
+          <p><strong>Only official portal use करें।</strong> Admit Card और result हमेशा <strong>student.nielit.gov.in</strong> से ही download करें। किसी भी third-party site पर personal details share न करें।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">9</span>
+          <p><strong>Last 7 दिनों में Mock Tests दें।</strong> Exam से पहले हमारे free mock tests ज़रूर complete करें — time management और pattern दोनों clear होंगे।</p>
+        </div>
+        <div class="ccc-tip">
+          <span class="ccc-tip-num">10</span>
+          <p><strong>Result check करें — certificate download करें।</strong> Result आने के बाद <strong>student.nielit.gov.in</strong> पर जाकर e-Certificate download कर सकते हैं।</p>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div style="margin-top:36px; background:rgba(217,154,31,0.1); border:1.5px solid rgba(217,154,31,0.4); border-radius:14px; padding:24px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+        <div>
+          <p style="margin:0 0 4px; font-weight:700; color:#fff; font-size:1.05rem;">CCC की तैयारी नहीं हुई? हम हैं ना! 📞</p>
+          <p style="margin:0; color:#c9cdd8; font-size:.9rem;">Sankalp Computer Classes में CCC course join करें — practical training + free mock tests।</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-gold" href="tel:+919286733232">Call 92867 33232</a>
+          <a class="btn btn-outline" href="#courses">See CCC Course →</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
