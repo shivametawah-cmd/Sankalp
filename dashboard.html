@@ -314,7 +314,7 @@
             <tbody id="pxTable"><tr><td colspan="6" style="text-align:center;color:var(--ink-2);padding:22px;">Loading…</td></tr></tbody>
           </table>
         </div>
-        <p class="sub" style="margin-top:8px;">Any file type works (PDF, DOCX, ODT, XLSX, ODS, images and more), up to 4 MB. You can replace a file until it is rated.</p>
+        <p class="sub" style="margin-top:8px;">Any file type works (PDF, DOCX, ODT, XLSX, ODS, images and more), up to 8 MB. You can replace a file until it is rated.</p>
       </div>
       <input type="file" id="pxFile" hidden>
     </div>
@@ -634,7 +634,7 @@ document.getElementById('pxFile').addEventListener('change', async e => {
     let blob = file, name = file.name;
     if (file.type.startsWith('image/')){ blob = await pxShrink(file); name = file.name.replace(/\.[^.]+$/, '') + '.jpg'; }
     else blob = new Blob([file], { type: file.type || PX_MIME[extOf(file.name).toLowerCase()] || 'application/octet-stream' });
-    if (blob.size > 4 * 1024 * 1024){ alert('File is too large (max 4 MB). Please compress it and try again.'); btn.disabled = false; return; }
+    if (blob.size > 8 * 1024 * 1024){ alert('File is too large (max 8 MB). Please compress it and try again.'); btn.disabled = false; return; }
     msg('Uploading 0%');
     await window.pxUpload({ oldParts: (mySubs[t.key] || {}).parts || 0, key: t.key, title: t.title, studentId: student.studentId || '', name: student.name || '', course: student.course || '', batch: student.batch || '' },
       blob, name, p => msg('Uploading ' + Math.round(p * 100) + '%'));
