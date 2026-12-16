@@ -579,6 +579,15 @@
   .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle;}
   .dot.ok{background:var(--ok);} .dot.bad{background:var(--danger);}
   .row-btn{padding:5px 11px; border-radius:8px; background:#fff;}
+  .fee-strip{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding:14px 18px 4px;}
+  .fee-strip .fs{background:var(--paper-alt,#f1f3f7); border-radius:10px; padding:10px 14px;}
+  .fee-strip .fs span{display:block; font-size:.74rem; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em;}
+  .fee-strip .fs b{display:block; font-size:1.2rem; margin-top:2px;}
+  .fee-strip .fs.ok b{color:var(--ok);} .fee-strip .fs.bad b{color:var(--danger);}
+  .fee-note{margin:8px 18px 12px; padding:8px 12px; border-radius:8px; background:#eef4ff; color:#27457a; font-size:.82rem;}
+  .fee-note:empty{display:none;}
+  .chip-new{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:.72rem; font-weight:700; background:#e8f1ff; color:#27457a;}
+  @media (max-width:720px){ .fee-strip{grid-template-columns:repeat(2,1fr);} }
   .seg{display:inline-flex; background:#e1e7f0; border-radius:10px; padding:3px; margin-bottom:14px;}
   .seg button{border:0; background:none; padding:7px 16px; border-radius:8px; font-weight:700; font-size:.86rem; color:var(--ink-soft);}
   .seg button.on{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(20,33,61,.18);}
@@ -763,16 +772,19 @@
           <h3>Monthly fee status</h3>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <select id="monthSelect" onchange="renderMonthStatus()" style="padding:8px 12px; border:1px solid var(--line); border-radius:8px; font-size:.85rem;"></select>
+            <select id="monthStatusFilter" onchange="renderMonthStatus()" style="padding:8px 12px; border:1px solid var(--line); border-radius:8px; font-size:.85rem;"><option value="">All</option><option value="pending">Pending only</option><option value="paid">Paid only</option></select>
             <input type="text" id="monthStatusSearch" placeholder="Search by name or course..." oninput="renderMonthStatus()">
           </div>
         </div>
+        <div class="fee-strip" id="monthStrip"></div>
+        <div class="fee-note" id="monthNote"></div>
         <div class="table-scroll">
           <table>
             <thead>
-              <tr><th>Name</th><th>Course</th><th>Status</th><th>Amount</th><th>Date paid</th><th>Action</th></tr>
+              <tr><th>Name</th><th>Course</th><th>Admitted</th><th>Status</th><th>Amount</th><th>Date paid</th><th>Action</th></tr>
             </thead>
             <tbody id="monthStatusBody">
-              <tr class="empty-row"><td colspan="6">Loading…</td></tr>
+              <tr class="empty-row"><td colspan="7">Loading…</td></tr>
             </tbody>
           </table>
         </div>
@@ -1318,12 +1330,48 @@
     if (window.renderAttention) window.renderAttention();
   }
 
+  // ---- Admission-aware fee logic -------------------------------------------------
+  // A student owes monthly fee only from the month of admission onward (admission in Nov => nothing due for Oct).
+  const mkOfDate = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  function admKey(s){
+    const v = String(s.admissionDate || '').trim();
+    let m = /^(\d{4})-(\d{2})/.exec(v);
+    if (m) return m[1] + '-' + m[2];
+    if (v){ const d = new Date(v); if (!isNaN(d.getTime())) return mkOfDate(d); }
+    if (s.createdAt){ const c = new Date(s.createdAt); if (!isNaN(c.getTime())) return mkOfDate(c); }
+    return '';                                   // unknown admission date => treated as due for every month
+  }
+  const feeStarted = (s, mk) => { const k = admKey(s); return !k || k <= mk; };
+  function feeMapFor(mk, label){
+    const by = {};
+    allFees.forEach(f => { if (f.monthKey === mk || (!f.monthKey && normalize(f.month) === normalize(label))) by[f.uid || normalize(f.name)] = f; });
+    return by;
+  }
+  // Students who owe fee for month `mk`: admitted on/before that month AND active — plus anyone who already has a fee record that month.
+  function monthFeeRows(mk, label){
+    const by = feeMapFor(mk, label), rows = []; let notYet = 0;
+    allStudents.forEach(s => {
+      const fee = by[s.uid] || by[normalize(s.name)];
+      if (!feeStarted(s, mk) && !fee){ if (isActive(s)) notYet++; return; }
+      if (!isActive(s) && !fee) return;
+      rows.push({ s, fee, paid: !!(fee && normalize(fee.status).includes('paid')), isNew: admKey(s) === mk });
+    });
+    return { rows, notYet };
+  }
+  const labelOfKey = mk => new Date(mk + '-01T00:00:00').toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
   function populateMonthDropdown(){
     const select = document.getElementById('monthSelect');
     const monthsSet = new Set();
     allFees.forEach(f => { if (f.month) monthsSet.add(String(f.month).trim()); });
     for (let i = 0; i < 7; i++){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); monthsSet.add(d.toLocaleString('en-US', { month: 'long', year: 'numeric' })); }
-    // Sort months chronologically where possible, fallback to alphabetical
+    // also every month since the earliest admission (max 24 months back) so older months can be reviewed
+    const keys = allStudents.map(admKey).filter(Boolean).sort();
+    if (keys.length){
+      const now = new Date(), floor = new Date(now.getFullYear(), now.getMonth() - 23, 1);
+      let d = new Date(keys[0] + '-01T00:00:00'); if (d < floor) d = floor;
+      for (; mkOfDate(d) <= mkOfDate(now); d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) monthsSet.add(d.toLocaleString('en-US', { month: 'long', year: 'numeric' }));
+    }
     const monthsArr = Array.from(monthsSet).sort((a, b) => {
       const da = new Date('1 ' + a), db = new Date('1 ' + b);
       if (!isNaN(da) && !isNaN(db)) return db - da;
@@ -1339,16 +1387,29 @@
     if (!select.value) select.value = currentMonthLabel();
     const mk = monthKeyOf(select.value);
     const q = normalize(document.getElementById('monthStatusSearch').value);
-    const feeBy = {};
-    allFees.forEach(f => { if (f.monthKey === mk || (!f.monthKey && normalize(f.month) === normalize(select.value))) feeBy[f.uid || normalize(f.name)] = f; });
-    const list = allStudents.filter(isActive).filter(s => normalize(s.name).includes(q) || normalize(s.course).includes(q));
+    const flt = document.getElementById('monthStatusFilter').value;
+    const { rows: all, notYet } = monthFeeRows(mk, select.value);
+
+    // summary strip (always for the whole month, not affected by search/filter)
+    const paidRows = all.filter(r => r.paid), pendRows = all.filter(r => !r.paid);
+    const collected = paidRows.reduce((t, r) => t + (parseFloat(r.fee.amount) || 0), 0);
+    const pendAmt = pendRows.reduce((t, r) => t + (parseFloat(r.s.monthlyFee) || 0), 0);
+    const strip = (c, l, v) => `<div class="fs ${c}"><span>${l}</span><b>${v}</b></div>`;
+    document.getElementById('monthStrip').innerHTML = strip('', 'Students due', all.length) + strip('ok', 'Paid', paidRows.length) +
+      strip('bad', 'Pending', pendRows.length) + strip('ok', 'Collected', formatMoney(collected)) + strip('bad', 'Yet to collect', formatMoney(pendAmt));
+    document.getElementById('monthNote').textContent = notYet
+      ? `ℹ️ ${notYet} student${notYet > 1 ? 's' : ''} admitted after ${select.value} ${notYet > 1 ? 'are' : 'is'} not counted for this month.` : '';
+
+    const list = all.filter(r => (normalize(r.s.name).includes(q) || normalize(r.s.course).includes(q)) &&
+      (!flt || (flt === 'paid') === r.paid));
     const body = document.getElementById('monthStatusBody');
-    if (!list.length){ body.innerHTML = '<tr class="empty-row"><td colspan="6">No active students found.</td></tr>'; return; }
-    body.innerHTML = list.map(s => {
-      const fee = feeBy[s.uid] || feeBy[normalize(s.name)];
-      const paid = fee && normalize(fee.status).includes('paid');
+    if (!list.length){ body.innerHTML = '<tr class="empty-row"><td colspan="7">No students found for this month.</td></tr>'; return; }
+    // pending first, then by name
+    list.sort((a, b) => (a.paid - b.paid) || String(a.s.name || '').localeCompare(String(b.s.name || '')));
+    body.innerHTML = list.map(({ s, fee, paid, isNew }) => {
       const pf = (window.apPendingFee || {})[s.uid + '_' + mk];
-      return `<tr><td>${esc(s.name)}</td><td>${esc(s.course)}</td>
+      return `<tr><td>${esc(s.name)}${isActive(s) ? '' : ' <span class="rv-chip rv-wait">' + esc(s.status || 'Inactive') + '</span>'}</td><td>${esc(s.course)}</td>
+        <td>${s.admissionDate ? formatDate(s.admissionDate) : '—'}${isNew ? '<span class="chip-new">New</span>' : ''}</td>
         <td><span class="pill ${paid ? 'pill-paid' : 'pill-pending'}">${paid ? 'Paid' : 'Pending'}</span>${pf ? ' <span class="rv-chip rv-wait">⏳ Fee approval pending</span>' : ''}</td>
         <td>${fee ? formatMoney(fee.amount) : '—'}</td><td>${fee ? formatDate(fee.date) : '—'}</td>
         <td><button class="row-btn" onclick="openFeeModal('${s.uid}')">${paid ? 'Edit' : '💰 Mark paid'}</button></td></tr>`;
@@ -1367,21 +1428,17 @@
     });
     document.getElementById('statTotalCollected').textContent = formatMoney(totalCollected);
 
-    const activeStudents = allStudents.filter(s => isActive(s));
-    const thisMonth = normalize(currentMonthLabel());
-    const paidNames = new Set();
-    allFees.forEach(f => {
-      if (normalize(f.month) === thisMonth && normalize(f.status).includes('paid')){
-        paidNames.add(normalize(f.name));
-      }
-    });
-    const paidCount = activeStudents.filter(s => paidNames.has(normalize(s.name))).length;
-    const pendingCount = Math.max(activeStudents.length - paidCount, 0);
-    document.getElementById('statPaidThisMonth').textContent = paidCount;
-    document.getElementById('statPendingThisMonth').textContent = pendingCount;
+    const cur = thisMonthFeeCounts();
+    document.getElementById('statPaidThisMonth').textContent = cur.paid;
+    document.getElementById('statPendingThisMonth').textContent = cur.pending;
 
     const admissionPending = allStudents.filter(s => !normalize(s.admissionFeeStatus).includes('paid')).length;
     document.getElementById('statAdmissionPending').textContent = admissionPending;
+  }
+  function thisMonthFeeCounts(){
+    const label = currentMonthLabel(), { rows } = monthFeeRows(monthKeyOf(label), label);
+    const paid = rows.filter(r => r.paid).length;
+    return { paid, pending: rows.length - paid };
   }
 
   let courseChartInstance, feeChartInstance;
@@ -1409,16 +1466,7 @@
   }
 
   function renderFeeChart(){
-    const activeStudents = allStudents.filter(s => isActive(s));
-    const thisMonth = normalize(currentMonthLabel());
-    const paidNames = new Set();
-    allFees.forEach(f => {
-      if (normalize(f.month) === thisMonth && normalize(f.status).includes('paid')){
-        paidNames.add(normalize(f.name));
-      }
-    });
-    const paid = activeStudents.filter(s => paidNames.has(normalize(s.name))).length;
-    const pending = Math.max(activeStudents.length - paid, 0);
+    const { paid, pending } = thisMonthFeeCounts();
     const ctx = document.getElementById('feeChart');
     if (feeChartInstance) feeChartInstance.destroy();
     feeChartInstance = new Chart(ctx, {
@@ -1813,6 +1861,7 @@
     const label = document.getElementById('monthSelect').value || currentMonthLabel();
     const mk = monthKeyOf(label);
     const ex = allFees.find(f => f.uid === uid && f.monthKey === mk);
+    if (!feeStarted(s, mk) && !ex){ showBanner(s.name + ' was admitted on ' + formatDate(s.admissionDate) + ' — no fee is due for ' + label + '.', true); return; }
     feeCtx = { s, label, mk };
     document.getElementById('fm_title').textContent = s.name + ' — ' + label;
     document.getElementById('fm_amount').value = ex ? ex.amount : (s.monthlyFee || '');
