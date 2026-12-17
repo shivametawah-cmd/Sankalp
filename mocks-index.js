@@ -62,5 +62,14 @@ window.STATIC_MOCKS = [
      questionCount: 100,
      duration: 90,
      url: 'ccc-mock-test-3.html'
+  },
+   {
+     id: 'ccc-mock4',
+     course: 'CCC',
+     chapter: 'CCC Mock Test 4: Full Length (NIELIT Pattern)',
+     chapterHi: 'CCC मॉक टेस्ट 4: ...',
+     questionCount: 100,
+     duration: 90,
+     url: 'ccc-mock-test-4.html'
   }
 ];

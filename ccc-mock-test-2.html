@@ -140,6 +140,25 @@
   .nav-row .submit-btn{background:var(--gold); color:#241a02; border:none; padding:10px 24px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
   .nav-row .submit-btn:hover{background:var(--gold-dark);}
 
+  /* ---- 30 sec lock + question grid ---- */
+  .lock-note{font-size:.85rem; font-weight:600; text-align:center; padding:9px 12px; border-radius:9px; margin-bottom:14px; background:#fdf3dc; color:#6d4c05;}
+  .lock-note.free{background:var(--ok-bg); color:var(--ok);}
+  .nav-row button:disabled{opacity:.4; cursor:not-allowed;}
+  .nav-row .mark-btn{background:none; border:1px solid #7a4fb5; color:#5d3794; padding:10px 16px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .mark-btn.on{background:#7a4fb5; color:#fff;}
+  .nav-btns{display:flex; gap:10px; flex-wrap:wrap;}
+  .palette{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-top:20px; box-shadow:var(--shadow);}
+  .palette h3{font-size:.95rem; margin-bottom:12px;}
+  .palette-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:8px;}
+  .pal-btn{height:38px; border-radius:8px; border:2px solid var(--line); background:#fff; color:var(--ink); font-weight:700; font-size:.82rem; font-family:inherit; cursor:pointer;}
+  .pal-btn.seen{background:var(--danger-bg); border-color:var(--danger); color:var(--danger);}
+  .pal-btn.done, .sw.done{background:var(--ok); border-color:var(--ok); color:#fff;}
+  .pal-btn.marked, .sw.marked{background:#7a4fb5; border-color:#7a4fb5; color:#fff;}
+  .pal-btn.current{outline:3px solid var(--gold); outline-offset:1px;}
+  .legend{display:flex; gap:8px 16px; flex-wrap:wrap; font-size:.76rem; color:var(--ink-soft); margin-top:14px;}
+  .sw{display:inline-block; width:14px; height:14px; border-radius:4px; border:2px solid var(--line); background:#fff; vertical-align:-2px; margin-right:5px;}
+  .sw.seen{background:var(--danger-bg); border-color:var(--danger);}
+
   /* ---- Result screen ---- */
   .result-hero{
     text-align:center; padding:38px 24px 28px;
@@ -218,7 +237,7 @@
 
   /* PDF Print styles */
   @media print {
-    header, footer, .result-actions, .timer-box, .mock-info, .lb-panel, .quiz-header, .nav-row,
+    header, footer, .result-actions, .timer-box, .mock-info, .lb-panel, .quiz-header, .nav-row, .palette, .lock-note,
     .toggle-review, .back-link, .name-box, .start-btn-big, .hub-link,
     #screenStart, #screenQuiz { display: none !important; }
     body { background: white; font-family: Arial, sans-serif; }
@@ -309,7 +328,7 @@
       <span class="eyebrow">CCC · MOCK TEST · 100 Questions · 90 Minutes</span>
       <h1>CCC Mock Test 2: Full Length</h1>
       <div class="hi">CCC मॉक टेस्ट 2: पूर्ण-लंबाई (NIELIT पैटर्न)</div>
-      <p class="lede">A full-length CCC practice exam in the NIELIT pattern — 100 bilingual (English + Hindi) multiple-choice questions covering the whole CCC syllabus: computer fundamentals, operating system, word processing, spreadsheet, presentation, Internet, email, Digital India and cyber security. You get 90 minutes; the test submits automatically when time is up. Pass mark is 50%.</p>
+      <p class="lede">A full-length CCC practice exam in the NIELIT pattern — 100 bilingual (English + Hindi) multiple-choice questions covering the whole CCC syllabus: computer fundamentals, operating system, word processing, spreadsheet, presentation, Internet, email, Digital India and cyber security. Each question stays on screen for at least 30 seconds, and you can mark questions to check later from the number grid. You get 90 minutes; the test submits automatically when time is up. Pass mark is 50%.</p>
     </div>
 
     <div class="mock-info">
@@ -353,12 +372,25 @@
       <div class="options-list" id="optionsList"></div>
     </div>
 
+    <div class="lock-note" id="lockNote" aria-live="polite"></div>
     <div class="nav-row">
       <button class="skip-btn" onclick="goStart()">✕ Exit quiz</button>
-      <div style="display:flex; gap:10px;">
-        <button class="prev-btn" id="prevBtn" onclick="prevQuestion()" style="display:none;">← Previous</button>
-        <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next →</button>
-        <button class="submit-btn" id="submitBtn" onclick="submitQuiz()" style="display:none;">Submit Quiz ✓</button>
+      <div class="nav-btns">
+        <button class="prev-btn" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+        <button class="mark-btn" id="markBtn" onclick="toggleMark()">🔖 Check later</button>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        <button class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Quiz ✓</button>
+      </div>
+    </div>
+
+    <div class="palette">
+      <h3>Question Number / प्रश्न संख्या</h3>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="legend">
+        <span><i class="sw done"></i>Answered / हल किया</span>
+        <span><i class="sw seen"></i>Not answered / छोड़ा</span>
+        <span><i class="sw marked"></i>Check later / बाद में देखें</span>
+        <span><i class="sw"></i>Not visited / नहीं देखा</span>
       </div>
     </div>
   </div>
@@ -504,6 +536,7 @@ function showScreen(id){
 function goStart(){
   if (timerId && !confirm('Exit the test? Your progress will be lost. / टेस्ट छोड़ें? आपकी प्रगति खो जाएगी।')) return;
   stopTimer();
+  stopLock();
   showScreen('screenStart');
 }
 
@@ -524,6 +557,9 @@ function startQuiz(){
   }
   userAnswers = new Array(questionOrder.length).fill(null);
   currentQIndex = 0;
+  unlocked = new Array(questionOrder.length).fill(false);
+  visited = new Array(questionOrder.length).fill(false);
+  marked = new Array(questionOrder.length).fill(false);
 
   document.getElementById('quizChapterTitle').textContent = CHAPTER.chapter;
   document.getElementById('quizCourseName').textContent = CHAPTER.course + (CHAPTER.chapterHi ? ' — ' + CHAPTER.chapterHi : '');
@@ -531,6 +567,61 @@ function startQuiz(){
   showScreen('screenQuiz');
   renderQuestion();
   startTimer();
+}
+
+// ---- 30 second lock per question + question number grid ----
+const LOCK_SECONDS = 30;
+let unlocked = [], visited = [], marked = [];
+let lockId = null, lockEnd = 0;
+function stopLock(){ if (lockId){ clearInterval(lockId); lockId = null; } }
+function isLocked(){ return !unlocked[currentQIndex]; }
+function updateControls(){
+  const locked = isLocked(), total = questionOrder.length;
+  document.getElementById('prevBtn').disabled = locked || currentQIndex === 0;
+  document.getElementById('nextBtn').disabled = locked;
+  document.getElementById('submitBtn').disabled = locked;
+  const m = document.getElementById('markBtn');
+  m.classList.toggle('on', marked[currentQIndex]);
+  m.textContent = marked[currentQIndex] ? '🔖 Marked' : '🔖 Check later';
+  const note = document.getElementById('lockNote');
+  note.classList.toggle('free', !locked);
+  note.textContent = locked
+    ? '🔒 ' + Math.max(1, Math.ceil((lockEnd - Date.now())/1000)) + ' sec बाद आगे बढ़ सकते हैं / You can move on after this'
+    : '✅ अब आप किसी भी प्रश्न पर जा सकते हैं / You can go to any question';
+  document.getElementById('paletteGrid').innerHTML = Array.from({length: total}, (_, i) => {
+    let c = marked[i] ? 'marked' : userAnswers[i] !== null ? 'done' : visited[i] ? 'seen' : '';
+    if (i === currentQIndex) c += ' current';
+    return `<button type="button" class="pal-btn ${c}" onclick="jumpTo(${i})">${i+1}</button>`;
+  }).join('');
+}
+function startLock(){
+  stopLock();
+  visited[currentQIndex] = true;
+  if (!isLocked()) return;
+  lockEnd = Date.now() + LOCK_SECONDS * 1000;
+  let shown = LOCK_SECONDS;
+  lockId = setInterval(() => {
+    const left = Math.ceil((lockEnd - Date.now())/1000);
+    if (left <= 0){ unlocked[currentQIndex] = true; stopLock(); updateControls(); }
+    else if (left !== shown){
+      shown = left;
+      document.getElementById('lockNote').textContent = '🔒 ' + left + ' sec बाद आगे बढ़ सकते हैं / You can move on after this';
+    }
+  }, 200);
+}
+function jumpTo(i){
+  if (i === currentQIndex) return;
+  if (isLocked()){
+    const n = document.getElementById('lockNote');
+    n.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:300});
+    return;
+  }
+  currentQIndex = i;
+  renderQuestion();
+}
+function toggleMark(){
+  marked[currentQIndex] = !marked[currentQIndex];
+  updateControls();
 }
 
 function renderQuestion(){
@@ -553,10 +644,9 @@ function renderQuestion(){
     </button>
   `).join('');
 
-  const isLast = currentQIndex === total - 1;
-  document.getElementById('nextBtn').style.display = isLast ? 'none' : '';
-  document.getElementById('submitBtn').style.display = isLast ? '' : 'none';
-  document.getElementById('prevBtn').style.display = currentQIndex === 0 ? 'none' : '';
+  startLock();
+  document.getElementById('nextBtn').style.display = currentQIndex === total - 1 ? 'none' : '';
+  updateControls();
 }
 
 function selectOption(idx){
@@ -564,40 +654,36 @@ function selectOption(idx){
   document.querySelectorAll('.option-btn').forEach((b, i) => {
     b.classList.toggle('selected', i === idx);
   });
+  updateControls();
 }
 
 function prevQuestion(){
-  if (currentQIndex > 0){
+  if (currentQIndex > 0 && !isLocked()){
     currentQIndex--;
     renderQuestion();
   }
 }
 
 function nextQuestion(){
-  if (userAnswers[currentQIndex] === null){
-    document.querySelectorAll('.option-btn').forEach(b => {
-      b.style.outline = '2px dashed var(--gold)';
-      setTimeout(() => b.style.outline = '', 900);
-    });
-    return;
-  }
+  if (isLocked() || currentQIndex >= questionOrder.length - 1) return;
   currentQIndex++;
   renderQuestion();
 }
 
 function submitQuiz(){
-  if (userAnswers[currentQIndex] === null){
-    document.querySelectorAll('.option-btn').forEach(b => {
-      b.style.outline = '2px dashed var(--gold)';
-      setTimeout(() => b.style.outline = '', 900);
-    });
-    return;
-  }
+  if (isLocked()) return;
+  const left = userAnswers.filter(a => a === null).length;
+  const later = marked.filter(Boolean).length;
+  let msg = 'Submit the test? / टेस्ट जमा करें?';
+  if (left) msg += '\n\n' + left + ' question(s) not answered / प्रश्न बाकी हैं';
+  if (later) msg += '\n' + later + ' question(s) marked to check later / बाद में देखने वाले';
+  if (!confirm(msg)) return;
   showResults();
 }
 
 function showResults(){
   stopTimer();
+  stopLock();
   const timeTaken = Math.min(EXAM_SECONDS, Math.round((Date.now() - startTime) / 1000));
   let correct = 0;
   const total = questionOrder.length;
@@ -681,6 +767,10 @@ async function loadLeaderboard(chapterId, myEntry, localEntries){
   renderLeaderboard(entries, myEntry);
 }
 
+function escHtml(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function renderLeaderboard(entries, myEntry){
   document.getElementById('lbChapterLabel').textContent = CHAPTER.chapter;
   const sorted = [...entries].sort((a,b) => b.pct - a.pct || b.correct - a.correct);
@@ -693,10 +783,10 @@ function renderLeaderboard(entries, myEntry){
   document.getElementById('lbBody').innerHTML = top.map((e, i) => `
     <tr class="${i===myIdx?'me':''}">
       <td><span class="rank-badge ${rankClass(i)}">${i+1}</span></td>
-      <td>${e.name} ${i===myIdx?'← You':''}</td>
-      <td>${e.pct}%</td>
-      <td>${e.correct}/${e.total}</td>
-      <td>${e.date}</td>
+      <td>${escHtml(e.name)} ${i===myIdx?'← You':''}</td>
+      <td>${escHtml(e.pct)}%</td>
+      <td>${escHtml(e.correct)}/${escHtml(e.total)}</td>
+      <td>${escHtml(e.date)}</td>
     </tr>
   `).join('');
 }
@@ -752,7 +842,7 @@ function downloadPDF(){
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Quiz Result - ${currentStudent}</title>
+<title>Quiz Result - ${escHtml(currentStudent)}</title>
 <style>
   body { font-family: Arial, sans-serif; background: #fff; color: #132038; margin: 0; padding: 20px; }
   @media print {
@@ -774,7 +864,7 @@ function downloadPDF(){
 
   <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
     <tr>
-      <td style="padding:8px 14px; background:#f6f4ee; border:1px solid #e1ddd0; font-size:13px;"><b>Student Name / \u091b\u093e\u0924\u094d\u0930 \u0915\u093e \u0928\u093e\u092e:</b> ${currentStudent}</td>
+      <td style="padding:8px 14px; background:#f6f4ee; border:1px solid #e1ddd0; font-size:13px;"><b>Student Name / \u091b\u093e\u0924\u094d\u0930 \u0915\u093e \u0928\u093e\u092e:</b> ${escHtml(currentStudent)}</td>
       <td style="padding:8px 14px; background:#f6f4ee; border:1px solid #e1ddd0; font-size:13px;"><b>Date / \u0926\u093f\u0928\u093e\u0902\u0915:</b> ${date}</td>
     </tr>
     <tr>

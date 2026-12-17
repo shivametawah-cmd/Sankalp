@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<!--
+  SANKALP COMPUTER CLASSES — CCC Mock Test 4 — Full Length (100 Questions)
+  -------------------------------------------------------
+  Self-contained, self-scoring mock test following the NIELIT CCC exam pattern
+  (100 questions, 90 minutes, pass mark 50%). Same rules as the chapter quizzes:
+  question by question, name auto-filled from dashboard login, shared Firebase
+  leaderboard, answer review and PDF result. Listed via mocks-index.js.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCC Mock Test 4 — Full Length 100 Questions (Hindi + English) | Sankalp Computer Classes</title>
+<meta name="description" content="Free full-length CCC mock test 4 as per NIELIT pattern: 100 bilingual (Hindi + English) MCQs, 90-minute timer, instant score and answer review. Sankalp Computer Classes, Bidhuna, Auraiya.">
+<link rel="icon" href="logo.png" type="image/png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sankalp Computer Classes">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="CCC Mock Test 4 — Free Full Length Online Test (Hindi + English)">
+<meta property="og:description" content="NIELIT-pattern CCC mock test: 100 questions, 90 minutes, instant score and answer review.">
+<meta property="og:url" content="https://sankalpcomputerclasses.in/ccc-mock-test-4.html">
+<meta property="og:image" content="https://sankalpcomputerclasses.in/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CCC Mock Test 4 — Free Full Length Online Test (Hindi + English)">
+<meta name="twitter:description" content="NIELIT-pattern CCC mock test: 100 questions, 90 minutes, instant score and answer review.">
+<link rel="canonical" href="https://sankalpcomputerclasses.in/ccc-mock-test-4.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is UEFI better than legacy BIOS?", "acceptedAnswer": {"@type": "Answer", "text": "Supports GPT and booting from drives over 2.2 TB"}}, {"@type": "Question", "name": "The octal value of Linux permission rwxr-xr-- is:", "acceptedAnswer": {"@type": "Answer", "text": "754"}}, {"@type": "Question", "name": "Thrashing in virtual memory occurs when:", "acceptedAnswer": {"@type": "Answer", "text": "System spends more time swapping pages than computing"}}, {"@type": "Question", "name": "Which command kills a running Linux process immediately?", "acceptedAnswer": {"@type": "Answer", "text": "kill -9 PID"}}, {"@type": "Question", "name": "The main purpose of wear leveling in an SSD is:", "acceptedAnswer": {"@type": "Answer", "text": "Spread write/erase cycles evenly to extend life"}}, {"@type": "Question", "name": "A boot sector virus mainly resides in:", "acceptedAnswer": {"@type": "Answer", "text": "MBR or VBR"}}, {"@type": "Question", "name": "Which is NOT a necessary condition for deadlock?", "acceptedAnswer": {"@type": "Answer", "text": "Preemption"}}, {"@type": "Question", "name": "The command chmod u+s filename sets:", "acceptedAnswer": {"@type": "Answer", "text": "SetUID"}}, {"@type": "Question", "name": "A key feature of RISC architecture is:", "acceptedAnswer": {"@type": "Answer", "text": "Simple fixed-length instructions, usually one clock cycle"}}, {"@type": "Question", "name": "What happens on Shift + Delete in Windows?", "acceptedAnswer": {"@type": "Answer", "text": "File is deleted bypassing the Recycle Bin"}}]}
+</script>
+<style>
+  :root{
+    --ink:#132038; --ink-soft:#2b3a58; --paper:#f6f4ee; --paper-alt:#eeebe2;
+    --card:#ffffff; --gold:#d99a1f; --gold-dark:#b87f14;
+    --teal:#0f6f6c; --teal-dark:#0b524f;
+    --line:#e1ddd0; --radius:14px; --shadow:0 10px 30px -18px rgba(19,32,56,0.35);
+    --ok:#1c7c4d; --ok-bg:#eaf7f0; --danger:#b3432f; --danger-bg:#fbeae6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.6;
+    min-height:100vh;
+  }
+  h1,h2,h3,h4{font-family:"Space Grotesk", system-ui, sans-serif; line-height:1.25;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px;}
+  a{color:var(--teal-dark);}
+
+  header.topbar{background:var(--ink); padding:20px 0;}
+  header.topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .brand img{width:40px; height:40px; border-radius:8px; background:#fff;}
+  .brand strong{font-family:"Space Grotesk"; color:#fff; font-size:1rem; display:block;}
+  .brand span{font-size:.75rem; color:#c9cdd8;}
+  .back-link{color:#dfe2ea; text-decoration:none; font-size:.85rem; font-weight:600;}
+  .back-link:hover{color:#fff;}
+
+  .screen{display:none; padding:36px 0 60px;}
+  .screen.active{display:block;}
+
+  .page-head{margin-bottom:26px;}
+  .page-head .eyebrow{
+    display:inline-block; font-family:"Space Grotesk"; font-size:.72rem; font-weight:700;
+    letter-spacing:.04em; color:var(--teal-dark); background:rgba(15,111,108,0.1);
+    padding:5px 11px; border-radius:999px; margin-bottom:12px;
+  }
+  .page-head h1{font-size:1.7rem; margin-bottom:6px;}
+  .page-head .hi{color:var(--ink-soft); font-size:1rem; margin-bottom:14px;}
+  .page-head p.lede{color:var(--ink-soft); font-size:.95rem; max-width:64ch;}
+
+  .name-box{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow); margin:22px 0;
+  }
+  .name-box label{display:block; font-weight:600; margin-bottom:8px; font-size:.95rem;}
+  .name-box input{
+    width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:9px;
+    font-size:1rem; font-family:inherit; margin-bottom:10px;
+  }
+  .name-box input:focus{outline:none; border-color:var(--teal);}
+  .start-btn-big{
+    background:var(--teal); color:#fff; border:none; padding:13px 26px;
+    border-radius:9px; font-weight:700; font-size:.98rem; cursor:pointer; font-family:inherit;
+  }
+  .start-btn-big:hover{background:var(--teal-dark);}
+
+  .hub-link{font-size:.85rem; color:var(--ink-soft); margin-top:4px;}
+  .mock-info{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 0;}
+  .mock-info div{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; box-shadow:var(--shadow);}
+  .mock-info b{display:block; font-family:"Space Grotesk"; font-size:1.25rem; color:var(--teal-dark);}
+  .mock-info span{font-size:.76rem; color:var(--ink-soft);}
+  .timer-box{font-family:"Space Grotesk"; font-size:1.05rem; font-weight:700; white-space:nowrap; background:var(--paper-alt); padding:6px 12px; border-radius:999px;}
+  .timer-box.low{background:var(--danger-bg); color:var(--danger);}
+
+  /* ---- Quiz screen ---- */
+  .quiz-header{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 22px; margin-bottom:22px; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .quiz-title{font-size:1.05rem;}
+  .quiz-title small{display:block; font-size:.78rem; color:var(--ink-soft); font-weight:400; margin-top:2px;}
+  .progress-wrap{flex:1; min-width:160px;}
+  .progress-label{font-size:.8rem; color:var(--ink-soft); margin-bottom:5px;}
+  .progress-bar{height:7px; background:var(--paper-alt); border-radius:999px; overflow:hidden;}
+  .progress-fill{height:100%; background:var(--teal); border-radius:999px; transition:width .3s;}
+  .q-counter{font-family:"Space Grotesk"; font-size:1.1rem; font-weight:700; white-space:nowrap;}
+
+  .question-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 24px; box-shadow:var(--shadow); margin-bottom:18px;
+  }
+  .q-number{font-size:.8rem; font-weight:700; color:var(--ink-soft); margin-bottom:10px;}
+  .q-text{font-size:1.05rem; font-weight:600; margin-bottom:6px; line-height:1.4;}
+  .q-text-hi{font-size:.95rem; color:var(--ink-soft); margin-bottom:18px; line-height:1.5;}
+
+  .options-list{display:grid; gap:10px;}
+  .option-btn{
+    width:100%; text-align:left; background:var(--paper-alt);
+    border:2px solid transparent; border-radius:10px;
+    padding:12px 16px; font-size:.93rem; font-family:inherit;
+    cursor:pointer; transition:border-color .15s, background .15s;
+    line-height:1.4;
+  }
+  .option-btn:hover:not(:disabled){border-color:var(--teal); background:#f0faf9;}
+  .option-btn.selected{border-color:var(--teal); background:#e0f4f3;}
+  .option-label{font-weight:700; margin-right:8px;}
+
+  .nav-row{display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap;}
+  .nav-row .skip-btn{background:none; border:1px solid var(--line); color:var(--ink-soft); padding:10px 18px; border-radius:9px; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .skip-btn:hover{border-color:var(--ink-soft); color:var(--ink);}
+  .nav-row .prev-btn{background:none; border:1px solid var(--teal); color:var(--teal-dark); padding:10px 20px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .prev-btn:hover{background:#f0faf9;}
+  .nav-row .next-btn{background:var(--teal); color:#fff; border:none; padding:10px 24px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .next-btn:hover{background:var(--teal-dark);}
+  .nav-row .submit-btn{background:var(--gold); color:#241a02; border:none; padding:10px 24px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .submit-btn:hover{background:var(--gold-dark);}
+
+  /* ---- 30 sec lock + question grid ---- */
+  .lock-note{font-size:.85rem; font-weight:600; text-align:center; padding:9px 12px; border-radius:9px; margin-bottom:14px; background:#fdf3dc; color:#6d4c05;}
+  .lock-note.free{background:var(--ok-bg); color:var(--ok);}
+  .nav-row button:disabled{opacity:.4; cursor:not-allowed;}
+  .nav-row .mark-btn{background:none; border:1px solid #7a4fb5; color:#5d3794; padding:10px 16px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; font-family:inherit;}
+  .nav-row .mark-btn.on{background:#7a4fb5; color:#fff;}
+  .nav-btns{display:flex; gap:10px; flex-wrap:wrap;}
+  .palette{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-top:20px; box-shadow:var(--shadow);}
+  .palette h3{font-size:.95rem; margin-bottom:12px;}
+  .palette-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:8px;}
+  .pal-btn{height:38px; border-radius:8px; border:2px solid var(--line); background:#fff; color:var(--ink); font-weight:700; font-size:.82rem; font-family:inherit; cursor:pointer;}
+  .pal-btn.seen{background:var(--danger-bg); border-color:var(--danger); color:var(--danger);}
+  .pal-btn.done, .sw.done{background:var(--ok); border-color:var(--ok); color:#fff;}
+  .pal-btn.marked, .sw.marked{background:#7a4fb5; border-color:#7a4fb5; color:#fff;}
+  .pal-btn.current{outline:3px solid var(--gold); outline-offset:1px;}
+  .legend{display:flex; gap:8px 16px; flex-wrap:wrap; font-size:.76rem; color:var(--ink-soft); margin-top:14px;}
+  .sw{display:inline-block; width:14px; height:14px; border-radius:4px; border:2px solid var(--line); background:#fff; vertical-align:-2px; margin-right:5px;}
+  .sw.seen{background:var(--danger-bg); border-color:var(--danger);}
+
+  /* ---- Result screen ---- */
+  .result-hero{
+    text-align:center; padding:38px 24px 28px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); margin-bottom:22px;
+  }
+  .score-circle{
+    width:120px; height:120px; border-radius:50%; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Space Grotesk"; font-size:2rem; font-weight:700; color:#fff;
+  }
+  .score-circle.great{background:linear-gradient(135deg, var(--ok), #2db37a);}
+  .score-circle.good{background:linear-gradient(135deg, var(--teal), #1a9a97);}
+  .score-circle.low{background:linear-gradient(135deg, #e07b3a, var(--gold-dark));}
+  .score-circle.poor{background:linear-gradient(135deg, var(--danger), #d4583e);}
+  .result-hero h2{font-size:1.5rem; margin-bottom:6px;}
+  .result-hero p{color:var(--ink-soft); font-size:.95rem; max-width:40ch; margin:0 auto;}
+
+  .result-stats{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:22px;}
+  .r-stat{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px; text-align:center; box-shadow:var(--shadow);
+  }
+  .r-stat .val{font-family:"Space Grotesk"; font-size:1.6rem; font-weight:700;}
+  .r-stat .lbl{font-size:.78rem; color:var(--ink-soft); margin-top:4px;}
+  .r-stat.ok .val{color:var(--ok);}
+  .r-stat.danger .val{color:var(--danger);}
+
+  .review-panel{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); margin-bottom:22px;
+  }
+  .review-panel-head{
+    padding:16px 20px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .review-panel-head h3{font-size:1rem;}
+  .toggle-review{background:none; border:1px solid var(--line); color:var(--ink-soft); padding:7px 14px; border-radius:8px; font-size:.82rem; cursor:pointer; font-family:inherit;}
+  .review-list{display:none; padding:6px 20px 18px;}
+  .review-list.open{display:block;}
+  .review-item{padding:14px 0; border-bottom:1px solid var(--line);}
+  .review-item:last-child{border-bottom:none;}
+  .review-q{font-weight:600; font-size:.92rem; margin-bottom:2px;}
+  .review-q-hi{font-size:.85rem; color:var(--ink-soft); margin-bottom:8px;}
+  .review-ans{font-size:.85rem; padding:8px 12px; border-radius:8px; margin-top:6px;}
+  .review-ans .label{font-weight:700; margin-right:4px;}
+  .ans-correct{background:var(--ok-bg); color:var(--ok);}
+  .ans-wrong{background:var(--danger-bg); color:var(--danger);}
+
+  .lb-panel{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); margin-bottom:26px;
+  }
+  .lb-panel-head{padding:16px 20px; border-bottom:1px solid var(--line);}
+  .lb-panel-head h3{font-size:1rem;}
+  .lb-table{width:100%; border-collapse:collapse; font-size:.88rem;}
+  .lb-table th{text-align:left; padding:10px 16px; color:var(--ink-soft); font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid var(--line);}
+  .lb-table td{padding:10px 16px; border-bottom:1px solid var(--line);}
+  .lb-table tr:last-child td{border-bottom:none;}
+  .lb-table tr.me{background:rgba(15,111,108,0.08);}
+  .rank-badge{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--paper-alt); font-weight:700; font-size:.78rem;}
+  .rank-badge.gold{background:#f3d27a; color:#5c4200;}
+  .rank-badge.silver{background:#dfe3ea; color:#3a3f4a;}
+  .rank-badge.bronze{background:#e8bd94; color:#5a3417;}
+
+  .result-actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;}
+  .btn{padding:11px 22px; border-radius:9px; font-weight:700; font-size:.9rem; cursor:pointer; text-decoration:none; display:inline-block; font-family:inherit; border:none;}
+  .btn-teal{background:var(--teal); color:#fff;}
+  .btn-teal:hover{background:var(--teal-dark);}
+  .btn-outline{background:none; border:1px solid var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--ink-soft);}
+
+
+  .btn-pdf{background:var(--danger); color:#fff;}
+  .btn-pdf:hover{background:#952e1f;}
+
+  /* PDF Print styles */
+  @media print {
+    header, footer, .result-actions, .timer-box, .mock-info, .lb-panel, .quiz-header, .nav-row, .palette, .lock-note,
+    .toggle-review, .back-link, .name-box, .start-btn-big, .hub-link,
+    #screenStart, #screenQuiz { display: none !important; }
+    body { background: white; font-family: Arial, sans-serif; }
+    .screen { display: block !important; padding: 0; }
+    #screenResult { display: block !important; }
+    .result-hero { box-shadow: none; border: 1px solid #ccc; page-break-after: avoid; }
+    .review-list { display: block !important; }
+    .review-panel { box-shadow: none; border: 1px solid #ccc; }
+    .wrap { max-width: 100%; padding: 0 10px; }
+    .result-stats { grid-template-columns: repeat(4,1fr); }
+    .review-item { page-break-inside: avoid; }
+  }
+  footer{background:#0d1728; color:#aab0c0; padding:22px 0; font-size:.83rem; text-align:center;}
+  footer a{color:#c9cdd8;}
+
+  @media (max-width:560px){
+    .mock-info{grid-template-columns:repeat(2,1fr);}
+    .result-stats{grid-template-columns:repeat(2, 1fr);}
+  }
+</style>
+<!-- Firebase: shared leaderboard across all devices/browsers -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyARCHtO6xh7xbXP3UOIqoErxwwbvVSBxb4",
+    authDomain: "sankalp-quiz-5b907.firebaseapp.com",
+    projectId: "sankalp-quiz-5b907",
+    storageBucket: "sankalp-quiz-5b907.firebasestorage.app",
+    messagingSenderId: "919711308932",
+    appId: "1:919711308932:web:61c7b1a82b80f6b9b4b6d1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Save one quiz attempt to the shared cloud leaderboard (collection "scores").
+  window.saveScoreToCloud = async function (chapterId, entry) {
+    try {
+      await addDoc(collection(db, "scores"), {
+        chapterId,
+        ...entry,
+        createdAt: serverTimestamp()
+      });
+      return true;
+    } catch (err) {
+      console.error('Firebase save failed:', err);
+      return false; // caller keeps the local copy as a fallback
+    }
+  };
+
+  // Fetch every attempt for one chapter from the shared cloud leaderboard.
+  window.getCloudLeaderboard = async function (chapterId) {
+    try {
+      const q = query(collection(db, "scores"), where("chapterId", "==", chapterId));
+      const snap = await getDocs(q);
+      return snap.docs.map(d => d.data());
+    } catch (err) {
+      console.error('Firebase fetch failed:', err);
+      return null; // caller falls back to local scores
+    }
+  };
+</script>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" onerror="this.style.background='var(--ink)'; this.src='';">
+      <div>
+        <strong>Sankalp Computer Classes</strong>
+        <span>CCC Mock Test 4</span>
+      </div>
+    </a>
+    <a class="back-link" href="mock-tests.html">← All Mock Tests</a>
+  </div>
+</header>
+
+<!-- ===================== START SCREEN ===================== -->
+<div class="screen active" id="screenStart">
+  <div class="wrap">
+    <div class="page-head" style="padding-top:36px;">
+      <span class="eyebrow">CCC · MOCK TEST · 100 Questions · 90 Minutes</span>
+      <h1>CCC Mock Test 4: Full Length</h1>
+      <div class="hi">CCC मॉक टेस्ट 4: पूर्ण-लंबाई (NIELIT पैटर्न)</div>
+      <p class="lede">A full-length CCC practice exam in the NIELIT pattern — 100 bilingual (English + Hindi) multiple-choice questions covering the whole CCC syllabus: computer fundamentals, operating system, word processing, spreadsheet, presentation, Internet, email, Digital India and cyber security. Each question stays on screen for at least 30 seconds, and you can mark questions to check later from the number grid. You get 90 minutes; the test submits automatically when time is up. Pass mark is 50%.</p>
+    </div>
+
+    <div class="mock-info">
+      <div><b>100</b><span>Questions</span></div>
+      <div><b>90 min</b><span>Time limit</span></div>
+      <div><b>50%</b><span>Pass mark</span></div>
+      <div><b>1 mark</b><span>Each question · no negative marking</span></div>
+    </div>
+
+    <div class="name-box">
+      <label for="studentName">Your name / आपका नाम <span style="color:var(--danger);">*</span></label>
+      <input type="text" id="studentName" placeholder="Enter your full name..." autocomplete="off">
+      <div style="font-size:.8rem; color:var(--ink-soft); margin-bottom:16px;">Your name is used to save your score on the leaderboard.</div>
+      <button class="start-btn-big" onclick="startQuiz()">▶ Start Quiz</button>
+    </div>
+
+    <p class="hub-link">Want to practise topic-wise first? <a href="mcq-quiz.html">Browse all MCQ chapters →</a> &nbsp;·&nbsp; <a href="mock-tests.html">All Mock Tests →</a></p>
+  </div>
+</div>
+
+<!-- ===================== QUIZ SCREEN ===================== -->
+<div class="screen" id="screenQuiz">
+  <div class="wrap">
+    <div class="quiz-header">
+      <div class="quiz-title">
+        <span id="quizChapterTitle">CCC Mock Test 4: Full Length (NIELIT Pattern)</span>
+        <small id="quizCourseName"></small>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">Question 1 of 100</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+      </div>
+      <div class="q-counter" id="qCounter">1 / 100</div>
+      <div class="timer-box" id="timerBox">⏱ 90:00</div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-number" id="qNumber">Q.1</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-text-hi" id="qTextHi"></div>
+      <div class="options-list" id="optionsList"></div>
+    </div>
+
+    <div class="lock-note" id="lockNote" aria-live="polite"></div>
+    <div class="nav-row">
+      <button class="skip-btn" onclick="goStart()">✕ Exit quiz</button>
+      <div class="nav-btns">
+        <button class="prev-btn" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+        <button class="mark-btn" id="markBtn" onclick="toggleMark()">🔖 Check later</button>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        <button class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Quiz ✓</button>
+      </div>
+    </div>
+
+    <div class="palette">
+      <h3>Question Number / प्रश्न संख्या</h3>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="legend">
+        <span><i class="sw done"></i>Answered / हल किया</span>
+        <span><i class="sw seen"></i>Not answered / छोड़ा</span>
+        <span><i class="sw marked"></i>Check later / बाद में देखें</span>
+        <span><i class="sw"></i>Not visited / नहीं देखा</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RESULT SCREEN ===================== -->
+<div class="screen" id="screenResult">
+  <div class="wrap">
+    <div style="padding-top:36px;"></div>
+    <div class="result-hero">
+      <div class="score-circle" id="scoreCircle">0%</div>
+      <h2 id="resultHeading">Great job!</h2>
+      <p id="resultSubtext"></p>
+    </div>
+
+    <div class="result-stats">
+      <div class="r-stat ok">
+        <div class="val" id="rCorrect">0</div>
+        <div class="lbl">Correct ✓</div>
+      </div>
+      <div class="r-stat danger">
+        <div class="val" id="rWrong">0</div>
+        <div class="lbl">Wrong ✗</div>
+      </div>
+      <div class="r-stat">
+        <div class="val" id="rTotal">0</div>
+        <div class="lbl">Total Q</div>
+      </div>
+      <div class="r-stat">
+        <div class="val" id="rPercent">0%</div>
+        <div class="lbl">Score</div>
+      </div>
+    </div>
+
+    <div class="review-panel">
+      <div class="review-panel-head">
+        <h3>Answer Review / उत्तर देखें</h3>
+        <button class="toggle-review" onclick="toggleReview()">Show answers ▼</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+
+    <div class="lb-panel">
+      <div class="lb-panel-head">
+        <h3>🏆 Leaderboard — <span id="lbChapterLabel"></span></h3>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="lb-table">
+          <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-teal" onclick="retryQuiz()">🔁 Retry this mock</button>
+      <button class="btn btn-pdf" onclick="downloadPDF()">📄 Download PDF Result</button>
+      <a class="btn btn-outline" href="ccc-mock-test-3.html">Mock Test 3 →</a>
+      <a class="btn btn-outline" href="mock-tests.html">← All mock tests</a>
+    </div>
+    <div style="height:40px;"></div>
+  </div>
+</div>
+
+<footer>&copy; 2026 Sankalp Computer Classes, Bidhuna, Auraiya, UP &middot; <a href="mock-tests.html">All Mock Tests</a> &middot; <a href="ccc-mock-test-3.html">Mock Test 3</a> &middot; <a href="mcq-quiz.html">All MCQ Chapters</a></footer>
+
+<script>
+// =====================================================================
+//  CHAPTER DATA — embedded so this page works standalone as a quiz
+// =====================================================================
+const CHAPTER = {"id": "ccc-mock4", "course": "CCC", "chapter": "CCC Mock Test 4: Full Length (NIELIT Pattern)", "chapterHi": "CCC मॉक टेस्ट 4: पूर्ण-लंबाई (NIELIT पैटर्न)", "questions": [{"textEn": "How is UEFI better than legacy BIOS?", "textHi": "UEFI पारंपरिक BIOS से किस प्रकार बेहतर है?", "options": [{"en": "Removes the need for RAM", "hi": ""}, {"en": "Supports GPT and booting from drives over 2.2 TB", "hi": ""}, {"en": "Supports only 16-bit mode", "hi": ""}, {"en": "Works without any firmware", "hi": ""}], "correct": 1}, {"textEn": "The octal value of Linux permission rwxr-xr-- is:", "textHi": "Linux permission rwxr-xr-- का octal मान है:", "options": [{"en": "744", "hi": ""}, {"en": "754", "hi": ""}, {"en": "755", "hi": ""}, {"en": "654", "hi": ""}], "correct": 1}, {"textEn": "Thrashing in virtual memory occurs when:", "textHi": "Virtual memory में thrashing कब होती है?", "options": [{"en": "Hard disk is formatted", "hi": ""}, {"en": "CPU is switched off", "hi": ""}, {"en": "Cache is completely empty", "hi": ""}, {"en": "System spends more time swapping pages than computing", "hi": ""}], "correct": 3}, {"textEn": "Which command kills a running Linux process immediately?", "textHi": "कौन सी command running process को तुरंत बंद करती है?", "options": [{"en": "kill -9 PID", "hi": ""}, {"en": "stop -1 PID", "hi": ""}, {"en": "end -5 PID", "hi": ""}, {"en": "close -0 PID", "hi": ""}], "correct": 0}, {"textEn": "The main purpose of wear leveling in an SSD is:", "textHi": "SSD में wear leveling का मुख्य उद्देश्य है:", "options": [{"en": "Defragment the RAM", "hi": ""}, {"en": "Increase screen brightness", "hi": ""}, {"en": "Cool down the CPU", "hi": ""}, {"en": "Spread write/erase cycles evenly to extend life", "hi": ""}], "correct": 3}, {"textEn": "A boot sector virus mainly resides in:", "textHi": "Boot sector virus मुख्य रूप से कहाँ होता है?", "options": [{"en": "Recycle Bin", "hi": ""}, {"en": "Browser history", "hi": ""}, {"en": "MBR or VBR", "hi": ""}, {"en": "Cache memory", "hi": ""}], "correct": 2}, {"textEn": "Which is NOT a necessary condition for deadlock?", "textHi": "Deadlock की आवश्यक शर्त कौन सी नहीं है?", "options": [{"en": "Mutual exclusion", "hi": ""}, {"en": "Circular wait", "hi": ""}, {"en": "Preemption", "hi": ""}, {"en": "Hold and wait", "hi": ""}], "correct": 2}, {"textEn": "The command chmod u+s filename sets:", "textHi": "chmod u+s filename क्या set करता है?", "options": [{"en": "Read-only", "hi": ""}, {"en": "SetUID", "hi": ""}, {"en": "Sticky bit", "hi": ""}, {"en": "SetGID", "hi": ""}], "correct": 1}, {"textEn": "A key feature of RISC architecture is:", "textHi": "RISC architecture की प्रमुख विशेषता है:", "options": [{"en": "Simple fixed-length instructions, usually one clock cycle", "hi": ""}, {"en": "No registers", "hi": ""}, {"en": "No clock", "hi": ""}, {"en": "Very complex variable-length instructions", "hi": ""}], "correct": 0}, {"textEn": "What happens on Shift + Delete in Windows?", "textHi": "Windows में Shift + Delete से क्या होता है?", "options": [{"en": "File is compressed", "hi": ""}, {"en": "File moves to Recycle Bin", "hi": ""}, {"en": "File is deleted bypassing the Recycle Bin", "hi": ""}, {"en": "File is renamed", "hi": ""}], "correct": 2}, {"textEn": "Shortcut to insert a page break in LibreOffice Writer:", "textHi": "LibreOffice Writer में page break की shortcut:", "options": [{"en": "Shift + Enter", "hi": ""}, {"en": "Ctrl + Enter", "hi": ""}, {"en": "Alt + Enter", "hi": ""}, {"en": "Ctrl + B", "hi": ""}], "correct": 1}, {"textEn": "In Calc, A1=10, B1=20. Result of =IF(AND(A1>5; B1 less than 15); \"Yes\"; \"No\") is:", "textHi": "Calc में A1=10, B1=20 हो तो इस formula का result:", "options": [{"en": "10", "hi": ""}, {"en": "20", "hi": ""}, {"en": "No", "hi": ""}, {"en": "Yes", "hi": ""}], "correct": 2}, {"textEn": "Err:522 in LibreOffice Calc indicates:", "textHi": "LibreOffice Calc में Err:522 दर्शाता है:", "options": [{"en": "File not saved", "hi": ""}, {"en": "Division by zero", "hi": ""}, {"en": "Circular reference", "hi": ""}, {"en": "Column too narrow", "hi": ""}], "correct": 2}, {"textEn": "Shortcut to open Navigator in LibreOffice Writer:", "textHi": "Writer में Navigator खोलने की shortcut:", "options": [{"en": "F12", "hi": ""}, {"en": "F2", "hi": ""}, {"en": "F7", "hi": ""}, {"en": "F5", "hi": ""}], "correct": 3}, {"textEn": "Shortcut to start a slideshow from the current slide in Impress:", "textHi": "Impress में current slide से presentation शुरू करने की shortcut:", "options": [{"en": "Shift + F5", "hi": ""}, {"en": "Ctrl + F5", "hi": ""}, {"en": "Alt + F5", "hi": ""}, {"en": "F5", "hi": ""}], "correct": 0}, {"textEn": "Which Calc function sums values that meet multiple conditions?", "textHi": "एक से अधिक शर्तों पर sum निकालने का function:", "options": [{"en": "SUMIFS", "hi": ""}, {"en": "PRODUCT", "hi": ""}, {"en": "SUM", "hi": ""}, {"en": "COUNTIF", "hi": ""}], "correct": 0}, {"textEn": "Shortcut to open the Styles panel in LibreOffice Writer:", "textHi": "Writer में Styles panel खोलने की shortcut:", "options": [{"en": "F9", "hi": ""}, {"en": "F3", "hi": ""}, {"en": "F11", "hi": ""}, {"en": "F1", "hi": ""}], "correct": 2}, {"textEn": "The output of =ROUND(123.456; -1) is:", "textHi": "=ROUND(123.456; -1) का output है:", "options": [{"en": "123.5", "hi": ""}, {"en": "130", "hi": ""}, {"en": "120", "hi": ""}, {"en": "123", "hi": ""}], "correct": 2}, {"textEn": "Changes made in a Master Slide appear on:", "textHi": "Master Slide में किया change कहाँ दिखता है?", "options": [{"en": "Only speaker notes", "hi": ""}, {"en": "Only the last slide", "hi": ""}, {"en": "Only the first slide", "hi": ""}, {"en": "All slides linked to that master", "hi": ""}], "correct": 3}, {"textEn": "Shortcut to turn Track Changes recording on/off in Writer:", "textHi": "Writer में Track Changes on/off की shortcut:", "options": [{"en": "Ctrl + Shift + C", "hi": ""}, {"en": "Ctrl + Shift + T", "hi": ""}, {"en": "Ctrl + Alt + R", "hi": ""}, {"en": "Ctrl + T", "hi": ""}], "correct": 0}, {"textEn": "Which mixed reference keeps the column fixed and the row relative?", "textHi": "Column fixed और row dynamic वाला mixed reference:", "options": [{"en": "A1", "hi": ""}, {"en": "$A1", "hi": ""}, {"en": "$A$1", "hi": ""}, {"en": "A$1", "hi": ""}], "correct": 1}, {"textEn": "The direct Export as PDF option in Writer is in which menu?", "textHi": "Writer में Export as PDF किस menu में है?", "options": [{"en": "View", "hi": ""}, {"en": "Window", "hi": ""}, {"en": "Edit", "hi": ""}, {"en": "File", "hi": ""}], "correct": 3}, {"textEn": "IP addressing and routing work at which OSI layer?", "textHi": "IP address और routing किस OSI layer पर?", "options": [{"en": "Session", "hi": ""}, {"en": "Network", "hi": ""}, {"en": "Physical", "hi": ""}, {"en": "Presentation", "hi": ""}], "correct": 1}, {"textEn": "The main difference between TCP and UDP is:", "textHi": "TCP और UDP में मुख्य अंतर:", "options": [{"en": "TCP is reliable and ordered; UDP is fast and connectionless", "hi": ""}, {"en": "TCP works only offline", "hi": ""}, {"en": "UDP is reliable; TCP is connectionless", "hi": ""}, {"en": "Both guarantee delivery", "hi": ""}], "correct": 0}, {"textEn": "The length of an IPv6 address is:", "textHi": "IPv6 address की length है:", "options": [{"en": "64 bit", "hi": ""}, {"en": "128 bit", "hi": ""}, {"en": "256 bit", "hi": ""}, {"en": "32 bit", "hi": ""}], "correct": 1}, {"textEn": "The main function of ARP is:", "textHi": "ARP का मुख्य कार्य है:", "options": [{"en": "Encrypt emails", "hi": ""}, {"en": "Compress files", "hi": ""}, {"en": "Assign domain names", "hi": ""}, {"en": "Find the MAC address for a known IP address", "hi": ""}], "correct": 3}, {"textEn": "Which protocol reads email while keeping messages on the server?", "textHi": "Mail को server पर रखते हुए access करने वाला protocol:", "options": [{"en": "SMTP", "hi": ""}, {"en": "IMAP", "hi": ""}, {"en": "SNMP", "hi": ""}, {"en": "FTP", "hi": ""}], "correct": 1}, {"textEn": "Security in HTTPS is provided by:", "textHi": "HTTPS में security किससे मिलती है?", "options": [{"en": "ARP", "hi": ""}, {"en": "ICMP", "hi": ""}, {"en": "DHCP", "hi": ""}, {"en": "TLS / SSL", "hi": ""}], "correct": 3}, {"textEn": "DHCP stands for:", "textHi": "DHCP का पूर्ण रूप:", "options": [{"en": "Dynamic Hyper Control Program", "hi": ""}, {"en": "Dynamic Host Configuration Protocol", "hi": ""}, {"en": "Digital Host Control Protocol", "hi": ""}, {"en": "Data Hyper Connection Protocol", "hi": ""}], "correct": 1}, {"textEn": "CIDR notation /24 equals which subnet mask?", "textHi": "CIDR /24 किस subnet mask के बराबर है?", "options": [{"en": "255.0.0.0", "hi": ""}, {"en": "255.255.255.255", "hi": ""}, {"en": "255.255.0.0", "hi": ""}, {"en": "255.255.255.0", "hi": ""}], "correct": 3}, {"textEn": "An MX record in DNS is used to:", "textHi": "DNS में MX record का उपयोग:", "options": [{"en": "Specify the mail server for a domain", "hi": ""}, {"en": "Store website images", "hi": ""}, {"en": "Assign MAC addresses", "hi": ""}, {"en": "Block viruses", "hi": ""}], "correct": 0}, {"textEn": "A network switch works at which layer and forwards frames using:", "textHi": "Switch किस layer पर और किसके आधार पर frame भेजता है?", "options": [{"en": "Session layer, cookies", "hi": ""}, {"en": "Application layer, URL", "hi": ""}, {"en": "Physical layer, voltage", "hi": ""}, {"en": "Data Link layer, MAC address table", "hi": ""}], "correct": 3}, {"textEn": "How does spear phishing differ from phishing?", "textHi": "Phishing और spear phishing में अंतर:", "options": [{"en": "It works without internet", "hi": ""}, {"en": "It uses only phone calls", "hi": ""}, {"en": "It targets a specific person or organisation", "hi": ""}, {"en": "It is legal", "hi": ""}], "correct": 2}, {"textEn": "Ransomware is malware that:", "textHi": "Ransomware ऐसा malware है जो:", "options": [{"en": "Only shows the date", "hi": ""}, {"en": "Cleans temporary files", "hi": ""}, {"en": "Speeds up the computer", "hi": ""}, {"en": "Encrypts or locks files and demands money", "hi": ""}], "correct": 3}, {"textEn": "How does 2FA improve security?", "textHi": "2FA security कैसे बढ़ाता है?", "options": [{"en": "Removes the password", "hi": ""}, {"en": "Requires at least two different factors", "hi": ""}, {"en": "Uses the same password twice", "hi": ""}, {"en": "Doubles internet speed", "hi": ""}], "correct": 1}, {"textEn": "The main purpose of the UMANG app is:", "textHi": "UMANG app का मुख्य उद्देश्य:", "options": [{"en": "Antivirus scanning", "hi": ""}, {"en": "Central and state government services on one platform", "hi": ""}, {"en": "Video editing", "hi": ""}, {"en": "Online gaming", "hi": ""}], "correct": 1}, {"textEn": "DigiLocker documents are legally valid under which Act?", "textHi": "DigiLocker documents किस Act के तहत मान्य हैं?", "options": [{"en": "Companies Act, 2013", "hi": ""}, {"en": "Information Technology Act, 2000", "hi": ""}, {"en": "Copyright Act, 1957", "hi": ""}, {"en": "RTI Act, 2005", "hi": ""}], "correct": 1}, {"textEn": "In UPI, a payee can be identified by:", "textHi": "UPI में payee की पहचान होती है:", "options": [{"en": "Vehicle number", "hi": ""}, {"en": "Voter list serial number", "hi": ""}, {"en": "UPI ID, mobile + MMID, or QR code", "hi": ""}, {"en": "Email password", "hi": ""}], "correct": 2}, {"textEn": "A major difference between NEFT and RTGS is:", "textHi": "NEFT और RTGS में प्रमुख अंतर:", "options": [{"en": "RTGS settles in real time; NEFT settles in batches", "hi": ""}, {"en": "Both work only with cash", "hi": ""}, {"en": "RTGS is only for foreign payments", "hi": ""}, {"en": "NEFT is real time; RTGS takes a week", "hi": ""}], "correct": 0}, {"textEn": "AES is which type of algorithm?", "textHi": "AES किस प्रकार का algorithm है?", "options": [{"en": "Asymmetric cipher", "hi": ""}, {"en": "Symmetric block cipher", "hi": ""}, {"en": "Compression algorithm", "hi": ""}, {"en": "Hash function", "hi": ""}], "correct": 1}, {"textEn": "AePS authenticates a transaction using:", "textHi": "AePS में transaction किससे authenticate होता है?", "options": [{"en": "Passport and email", "hi": ""}, {"en": "PAN and signature", "hi": ""}, {"en": "Aadhaar number and biometric", "hi": ""}, {"en": "Cheque and PIN code", "hi": ""}], "correct": 2}, {"textEn": "MQTT in IoT is based on which model?", "textHi": "IoT में MQTT किस model पर आधारित है?", "options": [{"en": "Token Ring", "hi": ""}, {"en": "Master Slide", "hi": ""}, {"en": "Publish / Subscribe", "hi": ""}, {"en": "Waterfall", "hi": ""}], "correct": 2}, {"textEn": "The difference between IaaS and SaaS is:", "textHi": "IaaS और SaaS में अंतर:", "options": [{"en": "IaaS gives apps; SaaS gives cables", "hi": ""}, {"en": "Both are printers", "hi": ""}, {"en": "SaaS works only offline", "hi": ""}, {"en": "IaaS gives infrastructure; SaaS gives ready-to-use apps", "hi": ""}], "correct": 3}, {"textEn": "Why is edge computing useful?", "textHi": "Edge computing क्यों उपयोगी है?", "options": [{"en": "It works only on paper", "hi": ""}, {"en": "Processing near the source reduces latency and saves bandwidth", "hi": ""}, {"en": "It increases distance to data", "hi": ""}, {"en": "It removes the need for sensors", "hi": ""}], "correct": 1}, {"textEn": "The basic difference between supervised and unsupervised learning is:", "textHi": "Supervised और unsupervised learning में अंतर:", "options": [{"en": "Supervised uses no data", "hi": ""}, {"en": "Supervised uses labelled data; unsupervised uses unlabelled data", "hi": ""}, {"en": "Unsupervised needs labels", "hi": ""}, {"en": "Both are programming languages", "hi": ""}], "correct": 1}, {"textEn": "In blockchain, each block is linked to the previous one by:", "textHi": "Blockchain में block पिछले block से कैसे जुड़ता है?", "options": [{"en": "Including its file name", "hi": ""}, {"en": "Sharing one password", "hi": ""}, {"en": "Including the previous block's cryptographic hash", "hi": ""}, {"en": "Using a USB cable", "hi": ""}], "correct": 2}, {"textEn": "A practical difference between RFID and NFC is:", "textHi": "RFID और NFC में practical अंतर:", "options": [{"en": "Both need satellites", "hi": ""}, {"en": "NFC works within a few cm and supports two-way communication", "hi": ""}, {"en": "NFC works over several km", "hi": ""}, {"en": "RFID needs a printer", "hi": ""}], "correct": 1}, {"textEn": "Volume, Velocity and Variety are associated with:", "textHi": "Volume, Velocity, Variety किससे जुड़े हैं?", "options": [{"en": "Word processing", "hi": ""}, {"en": "BIOS", "hi": ""}, {"en": "Big Data", "hi": ""}, {"en": "Screen resolution", "hi": ""}], "correct": 2}, {"textEn": "To avoid a phishing website, what should you check in the browser?", "textHi": "Phishing website से बचने के लिए browser में क्या check करें?", "options": [{"en": "Domain spelling, valid certificate and suspicious redirects", "hi": ""}, {"en": "Only the font size", "hi": ""}, {"en": "Only the page colour", "hi": ""}, {"en": "Number of images", "hi": ""}], "correct": 0}, {"textEn": "How is a smart grid different from a traditional power grid?", "textHi": "Smart grid पारंपरिक grid से कैसे अलग है?", "options": [{"en": "It has no communication", "hi": ""}, {"en": "It uses no electricity", "hi": ""}, {"en": "It works only at night", "hi": ""}, {"en": "Two-way flow of energy and data with sensors and automation", "hi": ""}], "correct": 3}, {"textEn": "Which Linux command shows running processes in real time?", "textHi": "Running processes real time में दिखाने की command:", "options": [{"en": "mkdir", "hi": ""}, {"en": "pwd", "hi": ""}, {"en": "top", "hi": ""}, {"en": "cal", "hi": ""}], "correct": 2}, {"textEn": "In Linux, chmod 640 file gives the group which permission?", "textHi": "chmod 640 file में group को कौन सी permission मिलती है?", "options": [{"en": "Execute only", "hi": ""}, {"en": "Read only", "hi": ""}, {"en": "Full control", "hi": ""}, {"en": "Read and write", "hi": ""}], "correct": 1}, {"textEn": "Which memory is located closest to the CPU cores?", "textHi": "CPU cores के सबसे पास कौन सी memory है?", "options": [{"en": "RAM", "hi": ""}, {"en": "L3 cache", "hi": ""}, {"en": "SSD", "hi": ""}, {"en": "L1 cache", "hi": ""}], "correct": 3}, {"textEn": "NVMe SSDs usually communicate over which interface?", "textHi": "NVMe SSD आमतौर पर किस interface से connect होती है?", "options": [{"en": "VGA", "hi": ""}, {"en": "HDMI", "hi": ""}, {"en": "PCIe", "hi": ""}, {"en": "PS/2", "hi": ""}], "correct": 2}, {"textEn": "Which scheduling algorithm gives each process a fixed time slice?", "textHi": "हर process को fixed time slice देने वाला algorithm:", "options": [{"en": "Round Robin", "hi": ""}, {"en": "Shortest Job First", "hi": ""}, {"en": "LIFO", "hi": ""}, {"en": "FCFS", "hi": ""}], "correct": 0}, {"textEn": "A hypervisor is used to:", "textHi": "Hypervisor का उपयोग:", "options": [{"en": "Send SMS", "hi": ""}, {"en": "Create and run virtual machines", "hi": ""}, {"en": "Charge the battery", "hi": ""}, {"en": "Print documents", "hi": ""}], "correct": 1}, {"textEn": "The POST process during startup is used to:", "textHi": "Startup में POST किसलिए होता है?", "options": [{"en": "Post emails", "hi": ""}, {"en": "Test basic hardware before loading the OS", "hi": ""}, {"en": "Format the disk", "hi": ""}, {"en": "Publish a website", "hi": ""}], "correct": 1}, {"textEn": "In Calc, =COUNTIF(A1:A5; \">50\") does what?", "textHi": "Calc में =COUNTIF(A1:A5; \">50\") क्या करता है?", "options": [{"en": "Adds values above 50", "hi": ""}, {"en": "Counts cells with a value above 50", "hi": ""}, {"en": "Deletes values above 50", "hi": ""}, {"en": "Averages all cells", "hi": ""}], "correct": 1}, {"textEn": "Shortcut for Find and Replace in LibreOffice Writer:", "textHi": "Writer में Find and Replace की shortcut:", "options": [{"en": "Ctrl + M", "hi": ""}, {"en": "Ctrl + H", "hi": ""}, {"en": "Ctrl + J", "hi": ""}, {"en": "Ctrl + Q", "hi": ""}], "correct": 1}, {"textEn": "The default file extension of LibreOffice Calc is:", "textHi": "LibreOffice Calc का default extension:", "options": [{"en": ".odt", "hi": ""}, {"en": ".odp", "hi": ""}, {"en": ".ods", "hi": ""}, {"en": ".odg", "hi": ""}], "correct": 2}, {"textEn": "Which Calc function searches a value in the first column and returns data from another column?", "textHi": "पहले column में value खोजकर दूसरे column से data लाने वाला function:", "options": [{"en": "VLOOKUP", "hi": ""}, {"en": "NOW", "hi": ""}, {"en": "LEN", "hi": ""}, {"en": "TRIM", "hi": ""}], "correct": 0}, {"textEn": "In Writer, Mail Merge is used to:", "textHi": "Writer में Mail Merge का उपयोग:", "options": [{"en": "Compress images", "hi": ""}, {"en": "Create personalised letters for many recipients", "hi": ""}, {"en": "Merge two hard disks", "hi": ""}, {"en": "Block spam", "hi": ""}], "correct": 1}, {"textEn": "The F7 key in LibreOffice Writer is used for:", "textHi": "Writer में F7 key का उपयोग:", "options": [{"en": "Spelling check", "hi": ""}, {"en": "Insert table", "hi": ""}, {"en": "Save As", "hi": ""}, {"en": "Print", "hi": ""}], "correct": 0}, {"textEn": "Which OSI layer is responsible for end-to-end delivery using port numbers?", "textHi": "Port numbers से end-to-end delivery किस layer पर?", "options": [{"en": "Data Link", "hi": ""}, {"en": "Physical", "hi": ""}, {"en": "Transport", "hi": ""}, {"en": "Network", "hi": ""}], "correct": 2}, {"textEn": "The default port number of HTTPS is:", "textHi": "HTTPS का default port number:", "options": [{"en": "25", "hi": ""}, {"en": "80", "hi": ""}, {"en": "443", "hi": ""}, {"en": "21", "hi": ""}], "correct": 2}, {"textEn": "Which command checks whether another computer on a network is reachable?", "textHi": "दूसरा computer reachable है या नहीं, किस command से पता करें?", "options": [{"en": "copy", "hi": ""}, {"en": "ping", "hi": ""}, {"en": "del", "hi": ""}, {"en": "dir", "hi": ""}], "correct": 1}, {"textEn": "NAT in a router is used to:", "textHi": "Router में NAT का उपयोग:", "options": [{"en": "Translate private IP addresses to a public IP address", "hi": ""}, {"en": "Name files", "hi": ""}, {"en": "Scan documents", "hi": ""}, {"en": "Increase RAM", "hi": ""}], "correct": 0}, {"textEn": "Which of these is a private IP address?", "textHi": "इनमें से private IP address कौन सा है?", "options": [{"en": "192.168.1.10", "hi": ""}, {"en": "8.8.8.8", "hi": ""}, {"en": "1.1.1.1", "hi": ""}, {"en": "142.250.72.14", "hi": ""}], "correct": 0}, {"textEn": "Which DNS record maps a domain name to an IPv4 address?", "textHi": "Domain को IPv4 address से जोड़ने वाला DNS record:", "options": [{"en": "MX record", "hi": ""}, {"en": "TXT record", "hi": ""}, {"en": "A record", "hi": ""}, {"en": "PTR record", "hi": ""}], "correct": 2}, {"textEn": "RSA is an example of:", "textHi": "RSA किसका उदाहरण है?", "options": [{"en": "Disk partitioning", "hi": ""}, {"en": "File compression", "hi": ""}, {"en": "Asymmetric encryption", "hi": ""}, {"en": "Symmetric encryption", "hi": ""}], "correct": 2}, {"textEn": "A man-in-the-middle attack means:", "textHi": "Man-in-the-middle attack का मतलब:", "options": [{"en": "Updating the OS", "hi": ""}, {"en": "Stealing a keyboard", "hi": ""}, {"en": "Secretly intercepting communication between two parties", "hi": ""}, {"en": "Deleting your own file", "hi": ""}], "correct": 2}, {"textEn": "A zero-day vulnerability is:", "textHi": "Zero-day vulnerability क्या है?", "options": [{"en": "A virus that works for zero days", "hi": ""}, {"en": "An expired password", "hi": ""}, {"en": "A flaw with no patch available yet", "hi": ""}, {"en": "A free antivirus", "hi": ""}], "correct": 2}, {"textEn": "Which is an example of social engineering?", "textHi": "Social engineering का उदाहरण:", "options": [{"en": "Installing RAM", "hi": ""}, {"en": "Changing wallpaper", "hi": ""}, {"en": "A fake bank caller asking for your OTP", "hi": ""}, {"en": "Defragmenting a disk", "hi": ""}], "correct": 2}, {"textEn": "The national helpline number for reporting cyber financial fraud is:", "textHi": "Cyber financial fraud report करने का helpline number:", "options": [{"en": "1930", "hi": ""}, {"en": "1098", "hi": ""}, {"en": "108", "hi": ""}, {"en": "139", "hi": ""}], "correct": 0}, {"textEn": "UPI was developed by:", "textHi": "UPI किसने develop किया?", "options": [{"en": "SEBI", "hi": ""}, {"en": "TRAI", "hi": ""}, {"en": "ISRO", "hi": ""}, {"en": "NPCI", "hi": ""}], "correct": 3}, {"textEn": "IMPS is available:", "textHi": "IMPS कब available है?", "options": [{"en": "Only on Sundays", "hi": ""}, {"en": "Only 10 AM to 4 PM", "hi": ""}, {"en": "Only on working days", "hi": ""}, {"en": "24 hours, 7 days", "hi": ""}], "correct": 3}, {"textEn": "BHASHINI is a Government of India platform for:", "textHi": "BHASHINI किसके लिए platform है?", "options": [{"en": "Land auction", "hi": ""}, {"en": "Passport printing", "hi": ""}, {"en": "AI-based translation in Indian languages", "hi": ""}, {"en": "Railway tickets", "hi": ""}], "correct": 2}, {"textEn": "DIKSHA portal is related to:", "textHi": "DIKSHA portal किससे संबंधित है?", "options": [{"en": "Income tax", "hi": ""}, {"en": "Vehicle registration", "hi": ""}, {"en": "Weather forecast", "hi": ""}, {"en": "School education", "hi": ""}], "correct": 3}, {"textEn": "A digital signature mainly provides:", "textHi": "Digital signature मुख्य रूप से देता है:", "options": [{"en": "Better display", "hi": ""}, {"en": "Authenticity and integrity", "hi": ""}, {"en": "Faster internet", "hi": ""}, {"en": "More storage", "hi": ""}], "correct": 1}, {"textEn": "In cloud computing, Google App Engine is an example of:", "textHi": "Google App Engine किसका उदाहरण है?", "options": [{"en": "An input device", "hi": ""}, {"en": "IaaS only", "hi": ""}, {"en": "A router", "hi": ""}, {"en": "PaaS", "hi": ""}], "correct": 3}, {"textEn": "Fog computing places processing:", "textHi": "Fog computing में processing कहाँ होती है?", "options": [{"en": "Only on paper", "hi": ""}, {"en": "Only inside a keyboard", "hi": ""}, {"en": "Between edge devices and the cloud", "hi": ""}, {"en": "Only in satellites", "hi": ""}], "correct": 2}, {"textEn": "Which learning method trains an agent using rewards and penalties?", "textHi": "Reward और penalty से सीखने वाला method:", "options": [{"en": "Rote typing", "hi": ""}, {"en": "Supervised learning", "hi": ""}, {"en": "Reinforcement learning", "hi": ""}, {"en": "Data entry", "hi": ""}], "correct": 2}, {"textEn": "Overfitting in machine learning means:", "textHi": "Machine learning में overfitting का मतलब:", "options": [{"en": "Good on all data", "hi": ""}, {"en": "Model has no data", "hi": ""}, {"en": "Good on training data but poor on new data", "hi": ""}, {"en": "Computer case is too small", "hi": ""}], "correct": 2}, {"textEn": "A smart contract in blockchain is:", "textHi": "Blockchain में smart contract क्या है?", "options": [{"en": "An antivirus licence", "hi": ""}, {"en": "A printed agreement", "hi": ""}, {"en": "A mobile SIM", "hi": ""}, {"en": "Self-executing code stored on the blockchain", "hi": ""}], "correct": 3}, {"textEn": "In big data, \"Veracity\" refers to:", "textHi": "Big data में Veracity का मतलब:", "options": [{"en": "Trustworthiness of data", "hi": ""}, {"en": "Price of the computer", "hi": ""}, {"en": "Colour of data", "hi": ""}, {"en": "Size of the monitor", "hi": ""}], "correct": 0}, {"textEn": "An actuator in an IoT system:", "textHi": "IoT system में actuator क्या करता है?", "options": [{"en": "Only stores photos", "hi": ""}, {"en": "Assigns email IDs", "hi": ""}, {"en": "Prints invoices only", "hi": ""}, {"en": "Performs a physical action based on a signal", "hi": ""}], "correct": 3}, {"textEn": "Which Linux command shows free and used disk space?", "textHi": "Disk की free और used space दिखाने की Linux command:", "options": [{"en": "df", "hi": ""}, {"en": "whoami", "hi": ""}, {"en": "cd", "hi": ""}, {"en": "echo", "hi": ""}], "correct": 0}, {"textEn": "In LibreOffice Impress, a slide transition is:", "textHi": "Impress में slide transition क्या है?", "options": [{"en": "The file size of a slide", "hi": ""}, {"en": "The author name", "hi": ""}, {"en": "The printer setting", "hi": ""}, {"en": "The effect shown when moving from one slide to the next", "hi": ""}], "correct": 3}, {"textEn": "A firewall is used to:", "textHi": "Firewall का उपयोग:", "options": [{"en": "Cool the processor", "hi": ""}, {"en": "Type in Hindi", "hi": ""}, {"en": "Filter incoming and outgoing network traffic", "hi": ""}, {"en": "Increase screen size", "hi": ""}], "correct": 2}, {"textEn": "Generative AI is mainly used to:", "textHi": "Generative AI का मुख्य उपयोग:", "options": [{"en": "Create new text, images, audio or code", "hi": ""}, {"en": "Clean the keyboard", "hi": ""}, {"en": "Connect a monitor cable", "hi": ""}, {"en": "Supply electricity", "hi": ""}], "correct": 0}, {"textEn": "True or False: With only execute permission on a Linux directory, a user cannot list it but can open a file whose exact name is known (if file permission allows).", "textHi": "सही या गलत: Directory पर सिर्फ x हो तो ls नहीं चलेगा, पर exact नाम पता हो तो file access हो सकती है।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 0}, {"textEn": "True or False: An NTFS hard link can point to a file on another volume, while a symbolic link works only within the same volume.", "textHi": "सही या गलत: NTFS hard link दूसरे volume पर बन सकता है, जबकि symbolic link सिर्फ उसी volume में।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: With Copy-on-Write, the parent's entire memory is copied as soon as fork creates a child.", "textHi": "सही या गलत: Copy-on-Write में child बनते ही parent की पूरी memory तुरंत copy हो जाती है।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: In dual channel mode, a system will not boot at all if the RAM sticks have different speeds or timings.", "textHi": "सही या गलत: Dual channel में RAM की speed या timing अलग हो तो system boot ही नहीं होगा।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: With Secure Boot enabled, an unsigned custom Linux kernel boots without changing settings or adding a key.", "textHi": "सही या गलत: Secure Boot on हो तो unsigned kernel बिना setting बदले या key जोड़े boot हो जाएगा।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: A guest OS in a VM handles physical hardware interrupts directly, without the hypervisor.", "textHi": "सही या गलत: VM का guest OS बिना hypervisor के physical interrupts सीधे handle करता है।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: TRIM tells the SSD controller which data blocks are no longer in use.", "textHi": "सही या गलत: TRIM SSD controller को बताता है कि कौन से blocks अब use में नहीं हैं।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 0}, {"textEn": "True or False: In a write-through cache, main memory is updated on every write.", "textHi": "सही या गलत: Write-through cache में हर write पर RAM तुरंत update होती है।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 0}, {"textEn": "True or False: Context switching increases CPU utilisation because it schedules new threads faster.", "textHi": "सही या गलत: Context switch से CPU utilization बढ़ती है क्योंकि यह नए thread तेजी से schedule करता है।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 1}, {"textEn": "True or False: Running rm -rf / with --no-preserve-root can delete files of the root file system and affect mounted file systems.", "textHi": "सही या गलत: rm -rf / को --no-preserve-root के साथ चलाने पर root और mounted filesystems की files delete हो सकती हैं।", "options": [{"en": "True", "hi": "सही"}, {"en": "False", "hi": "गलत"}], "correct": 0}]};
+
+const SCORE_KEY = 'sankalp_mcq_scores'; // shared with mcq-quiz.html: { chapterId: [ {name, correct, total, date} ] }
+function getScores(){ return JSON.parse(localStorage.getItem(SCORE_KEY) || '{}'); }
+function saveScores(s){ localStorage.setItem(SCORE_KEY, JSON.stringify(s)); }
+
+let quizResultData = null; // Store result data for PDF
+
+let currentStudent = '';
+let currentStudentId = '';
+
+// ---------------------------------------------------------------------
+// Auto-fill name + capture unique Student ID when opened via dashboard
+// login (dashboard.html stores the logged-in student in sessionStorage
+// under 'sankalp_student'). If not present, page still works standalone
+// with manual name entry (no studentId saved).
+// ---------------------------------------------------------------------
+(function(){
+  try {
+    const raw = sessionStorage.getItem('sankalp_student') || localStorage.getItem('sankalp_student');
+    if (raw){
+      const loggedInStudent = JSON.parse(raw);
+      if (loggedInStudent && loggedInStudent.name && loggedInStudent.studentId){
+        currentStudent = loggedInStudent.name;
+        currentStudentId = loggedInStudent.studentId;
+        const nameInput = document.getElementById('studentName');
+        if (nameInput){
+          nameInput.value = loggedInStudent.name;
+          nameInput.disabled = true;
+          nameInput.style.background = '#f3f2ec';
+          nameInput.style.cursor = 'not-allowed';
+        }
+      }
+    }
+  } catch(e){ /* sessionStorage unavailable or bad data — keep manual entry */ }
+})();
+// ---- Mock-test timer (NIELIT CCC: 90 minutes) ----
+const EXAM_SECONDS = 90 * 60;
+let timerId = null, endTime = 0, startTime = 0;
+function fmtTime(sec){
+  sec = Math.max(0, sec);
+  return String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0');
+}
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function startTimer(){
+  stopTimer();
+  startTime = Date.now();
+  endTime = startTime + EXAM_SECONDS * 1000;
+  const box = document.getElementById('timerBox');
+  const tick = () => {
+    const left = Math.round((endTime - Date.now()) / 1000);
+    box.textContent = '⏱ ' + fmtTime(left);
+    box.classList.toggle('low', left <= 300);
+    if (left <= 0){
+      stopTimer();
+      alert('Time is up! Your test is being submitted. / समय समाप्त! आपका टेस्ट जमा किया जा रहा है।');
+      showResults();
+    }
+  };
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+let currentQIndex = 0;
+let userAnswers = [];
+let questionOrder = [];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goStart(){
+  if (timerId && !confirm('Exit the test? Your progress will be lost. / टेस्ट छोड़ें? आपकी प्रगति खो जाएगी।')) return;
+  stopTimer();
+  stopLock();
+  showScreen('screenStart');
+}
+
+function startQuiz(){
+  currentStudent = document.getElementById('studentName').value.trim();
+  if (!currentStudent){
+    document.getElementById('studentName').focus();
+    document.getElementById('studentName').style.borderColor = 'var(--danger)';
+    document.getElementById('studentName').placeholder = 'Please enter your name first!';
+    return;
+  }
+  document.getElementById('studentName').style.borderColor = '';
+
+  questionOrder = CHAPTER.questions.map((_, i) => i);
+  for (let i = questionOrder.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [questionOrder[i], questionOrder[j]] = [questionOrder[j], questionOrder[i]];
+  }
+  userAnswers = new Array(questionOrder.length).fill(null);
+  currentQIndex = 0;
+  unlocked = new Array(questionOrder.length).fill(false);
+  visited = new Array(questionOrder.length).fill(false);
+  marked = new Array(questionOrder.length).fill(false);
+
+  document.getElementById('quizChapterTitle').textContent = CHAPTER.chapter;
+  document.getElementById('quizCourseName').textContent = CHAPTER.course + (CHAPTER.chapterHi ? ' — ' + CHAPTER.chapterHi : '');
+
+  showScreen('screenQuiz');
+  renderQuestion();
+  startTimer();
+}
+
+// ---- 30 second lock per question + question number grid ----
+const LOCK_SECONDS = 30;
+let unlocked = [], visited = [], marked = [];
+let lockId = null, lockEnd = 0;
+function stopLock(){ if (lockId){ clearInterval(lockId); lockId = null; } }
+function isLocked(){ return !unlocked[currentQIndex]; }
+function updateControls(){
+  const locked = isLocked(), total = questionOrder.length;
+  document.getElementById('prevBtn').disabled = locked || currentQIndex === 0;
+  document.getElementById('nextBtn').disabled = locked;
+  document.getElementById('submitBtn').disabled = locked;
+  const m = document.getElementById('markBtn');
+  m.classList.toggle('on', marked[currentQIndex]);
+  m.textContent = marked[currentQIndex] ? '🔖 Marked' : '🔖 Check later';
+  const note = document.getElementById('lockNote');
+  note.classList.toggle('free', !locked);
+  note.textContent = locked
+    ? '🔒 ' + Math.max(1, Math.ceil((lockEnd - Date.now())/1000)) + ' sec बाद आगे बढ़ सकते हैं / You can move on after this'
+    : '✅ अब आप किसी भी प्रश्न पर जा सकते हैं / You can go to any question';
+  document.getElementById('paletteGrid').innerHTML = Array.from({length: total}, (_, i) => {
+    let c = marked[i] ? 'marked' : userAnswers[i] !== null ? 'done' : visited[i] ? 'seen' : '';
+    if (i === currentQIndex) c += ' current';
+    return `<button type="button" class="pal-btn ${c}" onclick="jumpTo(${i})">${i+1}</button>`;
+  }).join('');
+}
+function startLock(){
+  stopLock();
+  visited[currentQIndex] = true;
+  if (!isLocked()) return;
+  lockEnd = Date.now() + LOCK_SECONDS * 1000;
+  let shown = LOCK_SECONDS;
+  lockId = setInterval(() => {
+    const left = Math.ceil((lockEnd - Date.now())/1000);
+    if (left <= 0){ unlocked[currentQIndex] = true; stopLock(); updateControls(); }
+    else if (left !== shown){
+      shown = left;
+      document.getElementById('lockNote').textContent = '🔒 ' + left + ' sec बाद आगे बढ़ सकते हैं / You can move on after this';
+    }
+  }, 200);
+}
+function jumpTo(i){
+  if (i === currentQIndex) return;
+  if (isLocked()){
+    const n = document.getElementById('lockNote');
+    n.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:300});
+    return;
+  }
+  currentQIndex = i;
+  renderQuestion();
+}
+function toggleMark(){
+  marked[currentQIndex] = !marked[currentQIndex];
+  updateControls();
+}
+
+function renderQuestion(){
+  const total = questionOrder.length;
+  const qi = questionOrder[currentQIndex];
+  const q = CHAPTER.questions[qi];
+
+  document.getElementById('qNumber').textContent = `Q.${currentQIndex + 1}`;
+  document.getElementById('qText').textContent = q.textEn;
+  document.getElementById('qTextHi').textContent = q.textHi || '';
+  document.getElementById('progressLabel').textContent = `Question ${currentQIndex+1} of ${total}`;
+  document.getElementById('progressFill').style.width = `${((currentQIndex+1)/total)*100}%`;
+  document.getElementById('qCounter').textContent = `${currentQIndex+1} / ${total}`;
+
+  const labels = ['A','B','C','D'];
+  document.getElementById('optionsList').innerHTML = q.options.map((opt, i) => `
+    <button class="option-btn ${userAnswers[currentQIndex]===i ? 'selected':''}"
+      onclick="selectOption(${i})" id="opt_${i}">
+      <span class="option-label">${labels[i]}.</span>${opt.en}${opt.hi ? '<br><span style="font-size:.85em;color:var(--ink-soft);">' + opt.hi + '</span>' : ''}
+    </button>
+  `).join('');
+
+  startLock();
+  document.getElementById('nextBtn').style.display = currentQIndex === total - 1 ? 'none' : '';
+  updateControls();
+}
+
+function selectOption(idx){
+  userAnswers[currentQIndex] = idx;
+  document.querySelectorAll('.option-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i === idx);
+  });
+  updateControls();
+}
+
+function prevQuestion(){
+  if (currentQIndex > 0 && !isLocked()){
+    currentQIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion(){
+  if (isLocked() || currentQIndex >= questionOrder.length - 1) return;
+  currentQIndex++;
+  renderQuestion();
+}
+
+function submitQuiz(){
+  if (isLocked()) return;
+  const left = userAnswers.filter(a => a === null).length;
+  const later = marked.filter(Boolean).length;
+  let msg = 'Submit the test? / टेस्ट जमा करें?';
+  if (left) msg += '\n\n' + left + ' question(s) not answered / प्रश्न बाकी हैं';
+  if (later) msg += '\n' + later + ' question(s) marked to check later / बाद में देखने वाले';
+  if (!confirm(msg)) return;
+  showResults();
+}
+
+function showResults(){
+  stopTimer();
+  stopLock();
+  const timeTaken = Math.min(EXAM_SECONDS, Math.round((Date.now() - startTime) / 1000));
+  let correct = 0;
+  const total = questionOrder.length;
+  questionOrder.forEach((qi, idx) => {
+    const q = CHAPTER.questions[qi];
+    if (userAnswers[idx] === q.correct) correct++;
+  });
+  const pct = Math.round(correct / total * 100);
+
+  const circle = document.getElementById('scoreCircle');
+  circle.textContent = pct + '%';
+  circle.className = 'score-circle ' + (pct>=80?'great': pct>=60?'good': pct>=40?'low':'poor');
+
+  const heading = pct>=80 ? '🎉 Excellent! / शानदार!' :
+                  pct>=60 ? '👍 Good job! / अच्छा किया!' :
+                  pct>=40 ? '📚 Keep practicing! / और अभ्यास करें!' :
+                           '💪 Don\'t give up! / हार मत मानो!';
+  document.getElementById('resultHeading').textContent = heading;
+  document.getElementById('resultSubtext').textContent =
+    `You scored ${correct} out of ${total} questions correctly in ${fmtTime(timeTaken)} minutes. ` +
+    (pct >= 50 ? '✅ PASS — you cleared the 50% pass mark. / आप उत्तीर्ण हैं।' : '❌ Below the 50% pass mark — keep practising! / उत्तीर्ण होने के लिए 50% चाहिए।');
+
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = total - correct;
+  document.getElementById('rTotal').textContent = total;
+  document.getElementById('rPercent').textContent = pct + '%';
+
+  const labels = ['A','B','C','D'];
+  document.getElementById('reviewList').innerHTML = questionOrder.map((qi, idx) => {
+    const q = CHAPTER.questions[qi];
+    const ua = userAnswers[idx];
+    const isCorrect = ua === q.correct;
+    const correctOpt = q.options[q.correct];
+    const userOpt = ua !== null ? q.options[ua] : null;
+    return `
+    <div class="review-item">
+      <div class="review-q">Q.${idx+1} ${q.textEn}</div>
+      ${q.textHi ? `<div class="review-q-hi">${q.textHi}</div>` : ''}
+      <div class="review-ans ${isCorrect?'ans-correct':'ans-wrong'}">
+        <span class="label">Your answer:</span>
+        ${ua!==null ? labels[ua]+'. '+userOpt.en : '— (skipped)'}
+        ${isCorrect ? '✓' : '✗'}
+      </div>
+      ${!isCorrect ? `<div class="review-ans ans-correct"><span class="label">Correct:</span> ${labels[q.correct]}. ${correctOpt.en}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  // Save score locally first (works even offline / if Firebase is blocked)
+
+  // Store result data for PDF generation
+  quizResultData = { correct, total, pct };
+
+  const entry = {
+    name: currentStudent,
+    studentId: currentStudentId || null,
+    correct,
+    total,
+    pct,
+    date: new Date().toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})
+  };
+  const scores = getScores();
+  if (!scores[CHAPTER.id]) scores[CHAPTER.id] = [];
+  scores[CHAPTER.id].push(entry);
+  saveScores(scores);
+
+  showScreen('screenResult');
+
+  // Show a quick loading state, then load the shared (cloud) leaderboard
+  document.getElementById('lbBody').innerHTML =
+    '<tr><td colspan="5" style="text-align:center;color:var(--ink-soft);">Loading leaderboard…</td></tr>';
+  loadLeaderboard(CHAPTER.id, entry, scores[CHAPTER.id]);
+}
+
+async function loadLeaderboard(chapterId, myEntry, localEntries){
+  let entries = localEntries;
+  if (window.saveScoreToCloud) await window.saveScoreToCloud(chapterId, myEntry);
+  if (window.getCloudLeaderboard){
+    const cloud = await window.getCloudLeaderboard(chapterId);
+    if (cloud && cloud.length) entries = cloud;
+  }
+  renderLeaderboard(entries, myEntry);
+}
+
+function escHtml(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderLeaderboard(entries, myEntry){
+  document.getElementById('lbChapterLabel').textContent = CHAPTER.chapter;
+  const sorted = [...entries].sort((a,b) => b.pct - a.pct || b.correct - a.correct);
+  const top = sorted.slice(0, 15);
+  const myIdx = myEntry ? sorted.findIndex(e =>
+    e.name===myEntry.name && e.pct===myEntry.pct && e.correct===myEntry.correct && e.date===myEntry.date
+  ) : -1;
+
+  const rankClass = i => i===0?'gold': i===1?'silver': i===2?'bronze':'';
+  document.getElementById('lbBody').innerHTML = top.map((e, i) => `
+    <tr class="${i===myIdx?'me':''}">
+      <td><span class="rank-badge ${rankClass(i)}">${i+1}</span></td>
+      <td>${escHtml(e.name)} ${i===myIdx?'← You':''}</td>
+      <td>${escHtml(e.pct)}%</td>
+      <td>${escHtml(e.correct)}/${escHtml(e.total)}</td>
+      <td>${escHtml(e.date)}</td>
+    </tr>
+  `).join('');
+}
+
+function toggleReview(){
+  const list = document.getElementById('reviewList');
+  const btn = document.querySelector('.toggle-review');
+  const open = list.classList.toggle('open');
+  btn.textContent = open ? 'Hide answers ▲' : 'Show answers ▼';
+}
+
+function retryQuiz(){
+  startQuiz();
+}
+
+// =====================================================================
+//  PDF DOWNLOAD FEATURE
+// =====================================================================
+function downloadPDF(){
+  if (!quizResultData) return;
+
+  const { correct, total, pct } = quizResultData;
+  const labels = ['A','B','C','D'];
+  const date = new Date().toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+
+  let reviewRows = questionOrder.map((qi, idx) => {
+    const q = CHAPTER.questions[qi];
+    const ua = userAnswers[idx];
+    const isCorrect = ua === q.correct;
+    const correctOpt = q.options[q.correct];
+    const userOpt = ua !== null ? q.options[ua] : null;
+    const rowBg = isCorrect ? '#eaf7f0' : '#fbeae6';
+    const statusColor = isCorrect ? '#1c7c4d' : '#b3432f';
+    const statusText = isCorrect ? '\u2713 \u0938\u0939\u0940' : '\u2717 \u0917\u0932\u0924';
+    return `
+      <tr style="background:${rowBg}; page-break-inside:avoid;">
+        <td style="padding:8px 10px; border:1px solid #ddd; font-weight:600; color:#132038; font-size:12px; vertical-align:top; width:32px; text-align:center;">${idx+1}</td>
+        <td style="padding:8px 10px; border:1px solid #ddd; font-size:12px; vertical-align:top;">
+          <div style="font-weight:600; margin-bottom:2px; color:#132038;">${q.textEn}</div>
+          ${q.textHi ? `<div style="color:#5a6a8a; font-size:11px;">${q.textHi}</div>` : ''}
+        </td>
+        <td style="padding:8px 10px; border:1px solid #ddd; font-size:12px; vertical-align:top; color:${statusColor};">
+          <div><b>${ua !== null ? labels[ua]+'. '+userOpt.en : '\u2014 (skipped)'}</b></div>
+          ${!isCorrect ? `<div style="color:#1c7c4d; margin-top:4px; font-size:11px;">\u2713 ${labels[q.correct]}. ${correctOpt.en}</div>` : ''}
+        </td>
+        <td style="padding:8px 10px; border:1px solid #ddd; font-size:13px; font-weight:700; color:${statusColor}; text-align:center; vertical-align:middle; white-space:nowrap;">${statusText}</td>
+      </tr>`;
+  }).join('');
+
+  const circleColor = pct>=80 ? '#1c7c4d' : pct>=60 ? '#0f6f6c' : pct>=40 ? '#d99a1f' : '#b3432f';
+
+  const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Result - ${escHtml(currentStudent)}</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fff; color: #132038; margin: 0; padding: 20px; }
+  @media print {
+    @page { size: A4; margin: 15mm; }
+    body { padding: 0; }
+    .no-print { display: none !important; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div style="text-align:center; border-bottom:3px solid #0f6f6c; padding-bottom:16px; margin-bottom:20px;">
+    <h1 style="color:#132038; font-size:22px; margin:0 0 4px;">${"\ud83c\udf93"} Sankalp Computer Classes</h1>
+    <div style="color:#0f6f6c; font-size:13px; font-weight:600;">Bidhuna, Auraiya, Uttar Pradesh</div>
+    <h2 style="font-size:16px; color:#2b3a58; margin:10px 0 4px;">CCC Mock Test Result ${String.fromCharCode(8212)} ${CHAPTER.chapter}</h2>
+    <div style="color:#5a6a8a; font-size:12px;">${CHAPTER.chapterHi || ''}</div>
+  </div>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+    <tr>
+      <td style="padding:8px 14px; background:#f6f4ee; border:1px solid #e1ddd0; font-size:13px;"><b>Student Name / \u091b\u093e\u0924\u094d\u0930 \u0915\u093e \u0928\u093e\u092e:</b> ${escHtml(currentStudent)}</td>
+      <td style="padding:8px 14px; background:#f6f4ee; border:1px solid #e1ddd0; font-size:13px;"><b>Date / \u0926\u093f\u0928\u093e\u0902\u0915:</b> ${date}</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding:0;">
+        <table style="width:100%; border-collapse:collapse; border:1px solid #e1ddd0;">
+          <tr>
+            <td style="padding:16px; text-align:center; background:#eaf7f0; border-right:1px solid #e1ddd0;">
+              <div style="font-size:36px; font-weight:700; color:${circleColor};">${pct}%</div>
+              <div style="font-size:11px; color:#5a6a8a;">Overall Score</div>
+            </td>
+            <td style="padding:16px; text-align:center; background:#eaf7f0; border-right:1px solid #e1ddd0;">
+              <div style="font-size:28px; font-weight:700; color:#1c7c4d;">${correct}</div>
+              <div style="font-size:11px; color:#5a6a8a;">Correct \u2713</div>
+            </td>
+            <td style="padding:16px; text-align:center; background:#fbeae6; border-right:1px solid #e1ddd0;">
+              <div style="font-size:28px; font-weight:700; color:#b3432f;">${total - correct}</div>
+              <div style="font-size:11px; color:#5a6a8a;">Wrong \u2717</div>
+            </td>
+            <td style="padding:16px; text-align:center; background:#f6f4ee;">
+              <div style="font-size:28px; font-weight:700; color:#132038;">${total}</div>
+              <div style="font-size:11px; color:#5a6a8a;">Total Questions</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <h3 style="font-size:14px; color:#132038; margin:0 0 10px; border-bottom:2px solid #0f6f6c; padding-bottom:6px;">
+    \ud83d\udccb Detailed Answer Review / \u0935\u093f\u0938\u094d\u0924\u0943\u0924 \u0909\u0924\u094d\u0924\u0930 \u0938\u092e\u0940\u0915\u094d\u0937\u093e
+  </h3>
+  <table style="width:100%; border-collapse:collapse; font-size:12px;">
+    <thead>
+      <tr style="background:#132038; color:#fff;">
+        <th style="padding:9px 10px; border:1px solid #0a1a2e; text-align:center; width:32px;">#</th>
+        <th style="padding:9px 10px; border:1px solid #0a1a2e; text-align:left;">Question / \u092a\u094d\u0930\u0936\u094d\u0928</th>
+        <th style="padding:9px 10px; border:1px solid #0a1a2e; text-align:left;">Your Answer / \u0906\u092a\u0915\u093e \u0909\u0924\u094d\u0924\u0930</th>
+        <th style="padding:9px 10px; border:1px solid #0a1a2e; text-align:center; white-space:nowrap;">Result</th>
+      </tr>
+    </thead>
+    <tbody>${reviewRows}</tbody>
+  </table>
+
+  <div style="margin-top:20px; text-align:center; color:#5a6a8a; font-size:11px; border-top:1px solid #e1ddd0; padding-top:10px;">
+    Sankalp Computer Classes \u2014 sankalpcomputerclasses.in | Generated on ${date}
+  </div>
+
+  <div class="no-print" style="text-align:center; margin:20px 0;">
+    <button onclick="window.print()" style="background:#0f6f6c; color:#fff; border:none; padding:12px 28px; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer;">\ud83d\udda8\ufe0f Print / Save as PDF</button>
+    <button onclick="window.close()" style="background:#eee; color:#333; border:none; padding:12px 28px; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; margin-left:10px;">\u2715 Close</button>
+  </div>
+</body>
+</html>`;
+
+  const blob = new Blob([htmlContent], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const win = window.open(url, '_blank');
+  if (win) {
+    win.onload = function() {
+      setTimeout(() => {
+        win.print();
+        URL.revokeObjectURL(url);
+      }, 500);
+    };
+  }
+}
+
+</script>
+
+</body>
+</html>
